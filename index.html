@@ -1,11 +1,1329 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Jornada Literária — Gabriel Sousa</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Space+Mono:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+:root{--h:100dvh;}
+html,body{width:100%;height:var(--h);overflow:hidden;background:#000;}
+body::after{content:'';position:fixed;inset:-200%;width:400%;height:400%;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.05;pointer-events:none;z-index:9000;animation:gr .3s steps(1) infinite;}
+@keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-2%,-3%)}50%{transform:translate(3%,1%)}75%{transform:translate(-1%,3%)}100%{transform:translate(0,0)}}
+
+/* ─── ENTRY ─── */
+#entry{position:fixed;inset:0;z-index:500;background:#050505;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;transition:opacity 1s ease,transform 1s ease;}
+#entry.out{opacity:0;transform:scale(.94) translateY(-12px);pointer-events:none;}
+#ec{position:absolute;inset:0;pointer-events:none;}
+.ef{position:absolute;font-family:'Space Mono',monospace;font-size:clamp(8px,2.2vw,10px);letter-spacing:.3em;pointer-events:none;user-select:none;line-height:1.8;}
+#e-label{font-family:'Space Mono',monospace;font-size:clamp(8px,2.4vw,10px);letter-spacing:.55em;text-transform:uppercase;color:rgba(255,255,255,.18);margin-bottom:clamp(14px,3.5vh,28px);animation:ep 3s ease-in-out infinite;position:relative;z-index:2;}
+@keyframes ep{0%,100%{opacity:.18}50%{opacity:.5}}
+#e-title{position:relative;z-index:2;text-align:center;}
+.et1{display:block;font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(52px,16vw,120px);line-height:.85;letter-spacing:-.02em;color:#fff;opacity:0;animation:esl 1s cubic-bezier(.16,1,.3,1) .4s forwards;}
+.et2{display:block;font-family:'Playfair Display',serif;font-weight:400;font-style:italic;font-size:clamp(28px,8.5vw,62px);line-height:1;color:rgba(255,255,255,.45);opacity:0;animation:esl 1s cubic-bezier(.16,1,.3,1) .75s forwards;letter-spacing:.04em;}
+@keyframes esl{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+#e-line{width:clamp(32px,8vw,52px);height:1px;background:rgba(255,255,255,.15);margin:clamp(14px,3.5vh,24px) auto;opacity:0;animation:esl .7s ease 1.3s forwards;}
+#e-count{font-family:'Space Mono',monospace;font-size:clamp(9px,2.5vw,11px);letter-spacing:.3em;color:rgba(255,255,255,.18);text-align:center;opacity:0;animation:esl .7s ease 1.7s forwards;position:relative;z-index:2;}
+#e-books{display:flex;flex-direction:column;gap:3px;margin-top:clamp(18px,4vh,32px);max-height:28vh;overflow:hidden;opacity:0;animation:esl .7s ease 2.2s forwards;position:relative;z-index:2;}
+.e-bk{font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(10px,2.8vw,13px);color:rgba(255,255,255,.12);text-align:center;letter-spacing:.06em;line-height:1.6;}
+#e-cta{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px)+28px);left:50%;transform:translateX(-50%);z-index:2;opacity:0;animation:esl .8s ease 3.4s forwards;text-align:center;}
+#e-cta span{font-family:'Space Mono',monospace;font-size:clamp(8px,2vw,9px);letter-spacing:.4em;text-transform:uppercase;color:rgba(255,255,255,.22);display:block;margin-bottom:10px;}
+.sdot{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.2);display:inline-block;margin:0 3px;animation:sd 2s ease-in-out infinite;}
+.sdot:nth-child(2){animation-delay:.2s}.sdot:nth-child(3){animation-delay:.4s}
+@keyframes sd{0%,100%{opacity:.2;transform:scale(1)}50%{opacity:.6;transform:scale(1.4)}}
+
+/* ─── APP ─── */
+#app{position:fixed;inset:0;overflow:hidden;display:none;}
+#track{position:absolute;top:0;left:0;height:100%;display:flex;will-change:transform;}
+.scene{position:relative;flex-shrink:0;width:100vw;height:var(--h);overflow:hidden;}
+.sc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+
+/* ghost number */
+.gn{position:absolute;font-family:'Playfair Display',serif;font-weight:900;font-size:min(55vw,50vh);line-height:1;color:transparent;pointer-events:none;user-select:none;right:-2vw;top:50%;transform:translateY(-50%);}
+/* quote fragments — scattered text elements */
+.qf{position:absolute;pointer-events:none;user-select:none;font-family:'EB Garamond',serif;font-style:italic;line-height:1.4;}
+.mf{position:absolute;pointer-events:none;user-select:none;font-family:'Space Mono',monospace;letter-spacing:.15em;text-transform:uppercase;}
+
+/* ─── NAV ─── */
+#np,#nn{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px)+42px);z-index:300;width:48px;height:48px;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .4s;cursor:pointer;touch-action:manipulation;}
+#np{left:14px;}#nn{right:14px;}
+#np.v,#nn.v{opacity:.3;}
+#np svg,#nn svg{width:20px;height:20px;}
+
+/* ─── PROGRESS ─── */
+#prg{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px)+12px);left:50%;transform:translateX(-50%);z-index:300;display:flex;gap:5px;align-items:center;opacity:0;transition:opacity .4s;}
+#prg.v{opacity:1;}
+.pd{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.15);transition:all .3s;cursor:pointer;flex-shrink:0;}
+.pd.on{width:16px;border-radius:2px;background:rgba(255,255,255,.8);}
+
+/* ─── COUNTER ─── */
+#ct{position:fixed;top:calc(env(safe-area-inset-top,0px)+14px);right:16px;z-index:300;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.15em;color:rgba(255,255,255,.2);opacity:0;transition:opacity .4s;pointer-events:none;}
+#ct.v{opacity:1;}
+
+/* ─── SOUND BTN ─── */
+#snd{position:fixed;top:calc(env(safe-area-inset-top,0px)+10px);left:14px;z-index:300;width:42px;height:42px;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .4s;cursor:pointer;touch-action:manipulation;}
+#snd.v{opacity:1;}
+#snd svg{width:18px;height:18px;}
+
+/* ─── INFO PANEL ─── */
+#info{position:fixed;inset:0;z-index:700;background:rgba(0,0,0,.97);display:flex;flex-direction:column;justify-content:center;padding:0 clamp(22px,6vw,42px);opacity:0;pointer-events:none;transition:opacity .3s;overflow-y:auto;}
+#info.open{opacity:1;pointer-events:all;}
+#ic{position:absolute;top:calc(env(safe-area-inset-top,0px)+16px);right:16px;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.3em;color:rgba(255,255,255,.3);cursor:pointer;padding:10px;touch-action:manipulation;}
+#i-n{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.4em;color:rgba(255,255,255,.15);margin-bottom:14px;padding-top:calc(env(safe-area-inset-top,0px)+50px);}
+#i-title{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(20px,7vw,38px);color:#fff;line-height:.9;margin-bottom:4px;}
+#i-author{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.2em;color:rgba(255,255,255,.28);text-transform:uppercase;margin-bottom:22px;}
+.iline{height:1px;background:rgba(255,255,255,.07);margin-bottom:22px;}
+#i-quote{font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(14px,4.5vw,20px);color:rgba(255,255,255,.7);line-height:1.7;margin-bottom:20px;border-left:2px solid rgba(255,255,255,.12);padding-left:16px;}
+#i-fact{font-family:'EB Garamond',serif;font-size:clamp(13px,4vw,17px);color:rgba(255,255,255,.5);line-height:1.65;margin-bottom:22px;}
+.istat{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.2em;color:rgba(255,255,255,.15);margin-bottom:5px;}
+
+/* ─── FINAL ─── */
+#final{position:fixed;inset:0;z-index:400;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px;text-align:center;}
+#fm{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(18px,6vw,32px);color:#fff;line-height:1.3;max-width:440px;opacity:0;transform:translateY(12px);transition:all 1.4s ease;}
+#fm.in{opacity:1;transform:none;}
+#fs{font-family:'Space Mono',monospace;font-size:clamp(9px,2.5vw,11px);letter-spacing:.3em;color:rgba(255,255,255,.2);margin-top:20px;opacity:0;transition:opacity 1.2s .8s;}
+#fm.in~#fs{opacity:1;}
+#fr{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px)+28px);font-family:'Space Mono',monospace;font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.2);cursor:pointer;padding:10px;touch-action:manipulation;}
+
+/* ─── SCENE BACKGROUNDS ─── */
+/* Each scene has unique bg defined inline */
+</style>
 </head>
 <body>
-    
+<svg style="position:absolute;width:0;height:0;" xmlns="http://www.w3.org/2000/svg"><defs>
+  <filter id="fd" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence id="fdt" type="turbulence" baseFrequency="0.006 0.004" numOctaves="5" seed="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="fg" x="0%" y="0%" width="100%" height="100%"><feTurbulence id="fgt" type="fractalNoise" baseFrequency="0.9 0.08" numOctaves="1" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="B"/></filter>
+  <filter id="fb"><feGaussianBlur stdDeviation="8"/><feColorMatrix type="saturate" values="0"/></filter>
+</defs></svg>
+
+<!-- ═══════════ ENTRY ═══════════ -->
+<div id="entry">
+  <canvas id="ec"></canvas>
+  <!-- floating book titles -->
+  <div class="ef" style="top:7%;left:4%;color:rgba(255,255,255,.04);">O Estrangeiro</div>
+  <div class="ef" style="top:13%;right:5%;color:rgba(255,255,255,.035);">Cem Anos de Solidão</div>
+  <div class="ef" style="top:22%;left:9%;color:rgba(255,255,255,.03);">Mrs Dalloway</div>
+  <div class="ef" style="top:78%;left:5%;color:rgba(255,255,255,.035);">Dom Casmurro</div>
+  <div class="ef" style="top:83%;right:6%;color:rgba(255,255,255,.03);">O Velho e o Mar</div>
+  <div class="ef" style="top:68%;left:12%;color:rgba(255,255,255,.025);">Memórias do Subsolo</div>
+  <div class="ef" style="top:89%;right:10%;color:rgba(255,255,255,.025);">Passeio ao Farol</div>
+  <p id="e-label">Jornada Literária</p>
+  <div id="e-title">
+    <span class="et1">GABRIEL</span>
+    <span class="et2">Sousa</span>
+  </div>
+  <div id="e-line"></div>
+  <p id="e-count">18 livros · 18 universos</p>
+  <div id="e-books">
+    <div class="e-bk">O Estrangeiro · A Hora da Estrela · Ensaio sobre a Cegueira</div>
+    <div class="e-bk">Os Demônios · O Adolescente · Memórias do Subsolo</div>
+    <div class="e-bk">Mrs Dalloway · Passeio ao Farol · Água Viva</div>
+    <div class="e-bk">Dom Casmurro · Cem Anos de Solidão · Anna Karenina</div>
+  </div>
+  <div id="e-cta"><span>deslize para começar</span><div><span class="sdot"></span><span class="sdot"></span><span class="sdot"></span></div></div>
+</div>
+
+<!-- ═══════════ APP ═══════════ -->
+<div id="app">
+<div id="track">
+
+<!-- ══ 01 — O ESTRANGEIRO ══ -->
+<div class="scene" style="background:linear-gradient(155deg,#FF8C00 0%,#E06000 30%,#B04000 60%,#6A2800 100%);">
+  <div style="position:absolute;inset:0;background:radial-gradient(circle at 60% 20%,rgba(255,220,100,.35) 0%,transparent 55%);mix-blend-mode:screen;"></div>
+  <canvas class="sc" id="c0"></canvas>
+  <div class="gn" style="-webkit-text-stroke:1px rgba(80,30,0,.1);">01</div>
+  <!-- Scattered quotes + fragments -->
+  <div class="qf" style="top:6%;left:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(80,30,0,.5);">Hoje, a mamãe morreu.</div>
+  <div class="qf" style="top:6%;right:5%;font-size:clamp(8px,2.2vw,10px);color:rgba(80,30,0,.35);text-align:right;">Ou talvez ontem, não sei.</div>
+  <div class="qf" style="top:22%;left:5%;font-size:clamp(18px,5.5vw,30px);color:rgba(80,30,0,.12);letter-spacing:.05em;filter:url(#fd);">MEURSAULT</div>
+  <div class="mf" style="top:32%;right:5%;font-size:clamp(7px,2vw,9px);color:rgba(255,200,80,.3);">1942 · ARGÉLIA · GALLIMARD</div>
+  <div class="qf" style="top:40%;left:5%;font-size:clamp(10px,3vw,14px);color:rgba(80,30,0,.4);max-width:55%;line-height:1.5;">O sol estava naquele momento no mesmo ponto do horizonte de ontem.</div>
+  <div class="qf" style="top:56%;right:4%;font-size:clamp(28px,9vw,52px);color:rgba(255,255,255,.05);font-weight:700;text-align:right;">ABSURDO</div>
+  <div class="qf" style="top:64%;left:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(80,30,0,.45);font-style:normal;letter-spacing:.15em;">O sol era culpado. O gatilho também.</div>
+  <!-- Main title block -->
+  <div style="position:absolute;bottom:0;left:0;right:0;padding:0 5% clamp(60px,12vh,90px);">
+    <div style="font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(46px,15vw,108px);line-height:.82;letter-spacing:-.035em;color:rgba(30,10,0,.8);filter:url(#fd);">O<br>ESTRANHO</div>
+    <div style="font-family:'Space Mono',monospace;font-size:clamp(8px,2.2vw,10px);letter-spacing:.25em;color:rgba(30,10,0,.5);margin-top:10px;">ALBERT CAMUS · 1913–1960 · Nobel 1957</div>
+    <div style="font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(12px,3.5vw,18px);color:rgba(30,10,0,.55);margin-top:8px;max-width:75%;line-height:1.5;">"Compreendi que destruíra o equilíbrio do dia, o silêncio excepcional de uma praia onde fora feliz."</div>
+  </div>
+</div>
+
+<!-- ══ 02 — A HORA DA ESTRELA ══ -->
+<div class="scene" style="background:linear-gradient(160deg,#0A0010 0%,#1A0028 45%,#0D001A 100%);">
+  <div style="position:absolute;inset:0;background:radial-gradient(circle at 45% 55%,rgba(120,60,140,.12) 0%,transparent 60%);"></div>
+  <canvas class="sc" id="c1"></canvas>
+  <div class="gn" style="-webkit-text-stroke:1px rgba(180,130,200,.06);">02</div>
+  <!-- 13 ghost titles scattered -->
+  <div class="qf" style="top:5%;left:5%;font-size:clamp(8px,2vw,10px);color:rgba(160,100,180,.2);">A Culpa É Minha</div>
+  <div class="qf" style="top:8%;right:6%;font-size:clamp(7px,1.8vw,9px);color:rgba(160,100,180,.15);text-align:right;">Ela Não Sabe Gritar</div>
+  <div class="qf" style="top:13%;left:12%;font-size:clamp(7px,1.8vw,9px);color:rgba(160,100,180,.12);">O Direito ao Grito</div>
+  <div class="qf" style="top:18%;right:8%;font-size:clamp(7px,1.8vw,9px);color:rgba(160,100,180,.12);text-align:right;">Quanto ao Futuro</div>
+  <div class="qf" style="top:24%;left:5%;font-size:clamp(10px,3vw,14px);color:rgba(200,160,220,.25);max-width:60%;line-height:1.5;">Esta história se passa em estado de emergência e de calamidade pública.</div>
+  <div class="qf" style="top:36%;right:4%;font-size:clamp(26px,8vw,48px);color:rgba(200,160,220,.06);font-weight:700;text-align:right;">MACABÉA</div>
+  <div class="qf" style="top:48%;left:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(200,160,220,.3);">Ela era uma estrela de quinta grandeza.</div>
+  <div class="mf" style="top:56%;right:5%;font-size:clamp(7px,2vw,9px);color:rgba(160,100,180,.3);">1977 · ÚLTIMO ROMANCE · CLARICE</div>
+  <div class="qf" style="top:62%;left:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(160,100,180,.25);max-width:65%;line-height:1.5;">Quero antes a palavra que nunca foi dita.</div>
+  <!-- Main title -->
+  <div style="position:absolute;bottom:0;left:0;right:0;padding:0 5% clamp(60px,12vh,90px);">
+    <div style="font-family:'Space Mono',monospace;font-size:clamp(8px,2.2vw,10px);letter-spacing:.4em;color:rgba(160,100,180,.4);margin-bottom:8px;">A HORA DA</div>
+    <div style="font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(52px,17vw,124px);line-height:.82;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.5px rgba(200,160,220,.75);">ESTRELA</div>
+    <div style="font-family:'Space Mono',monospace;font-size:clamp(8px,2.2vw,10px);letter-spacing:.25em;color:rgba(160,100,180,.4);margin-top:10px;">CLARICE LISPECTOR · 1920–1977 · 96 pág.</div>
+    <div style="font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(12px,3.5vw,17px);color:rgba(200,160,220,.5);margin-top:8px;max-width:80%;line-height:1.5;">"Ela não tinha sentido crítico e aceitava tudo."</div>
+  </div>
+</div>
+
+<!-- ══ 03 — ENSAIO SOBRE A CEGUEIRA ══ -->
+<div class="scene" style="background:#F2EDE6;">
+  <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.9) 0%,rgba(240,235,226,.5) 70%);"></div>
+  <canvas class="sc" id="c2" style="mix-blend-mode:multiply;"></canvas>
+  <div class="gn" style="-webkit-text-stroke:1px rgba(180,170,155,.07);">03</div>
+  <!-- Fragments of the blinded world -->
+  <div class="qf" style="top:5%;left:5%;font-size:clamp(10px,3vw,14px);color:rgba(60,50,40,.4);max-width:65%;line-height:1.5;filter:url(#fb);">Se podes olhar, vê. Se podes ver, repara.</div>
+  <div class="qf" style="top:16%;right:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(60,50,40,.3);filter:url(#fb);text-align:right;">Dentro em pouco não havia mais do que brancos.</div>
+  <div class="mf" style="top:26%;left:5%;font-size:clamp(7px,2vw,9px);color:rgba(100,90,80,.25);filter:url(#fb);">SARAMAGO · 1995 · CAMINHO · LISBOA</div>
+  <div class="qf" style="top:34%;left:5%;font-size:clamp(28px,9vw,52px);color:rgba(240,235,226,.85);font-weight:700;filter:url(#fb);">BRANCO</div>
+  <div class="qf" style="top:44%;right:5%;font-size:clamp(10px,3vw,14px);color:rgba(60,50,40,.35);max-width:55%;line-height:1.5;filter:url(#fb);text-align:right;">A cegueira também é isto, viver num mundo donde toda a esperança se acabou.</div>
+  <div class="qf" style="top:58%;left:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(60,50,40,.3);filter:url(#fb);">A única coisa visível era o branco.</div>
+  <!-- Main title -->
+  <div style="position:absolute;bottom:0;left:0;right:0;padding:0 5% clamp(60px,12vh,90px);filter:url(#fb);">
+    <div style="font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(32px,10.5vw,76px);line-height:.82;letter-spacing:-.03em;color:rgba(60,50,40,.6);">ENSAIO<br>SOBRE A<br>CEGUEIRA</div>
+    <div style="font-family:'Space Mono',monospace;font-size:clamp(8px,2.2vw,10px);letter-spacing:.25em;color:rgba(60,50,40,.35);margin-top:10px;">JOSÉ SARAMAGO · 1922–2010 · Nobel 1998</div>
+    <div style="font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(12px,3.5vw,17px);color:rgba(60,50,40,.45);margin-top:8px;max-width:80%;line-height:1.5;">"Há coisas que só têm o aspecto que lhes queremos dar."</div>
+  </div>
+</div>
+
+<!-- ══ 04 — CARTAS AO PAI ══ -->
+<div class="scene" style="background:linear-gradient(160deg,#0E0B08 0%,#1A1410 45%,#0A0806 100%);">
+  <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.04;" xmlns="http://www.w3.org/2000/svg">
+    <defs><pattern id="rp4" x="0" y="0" width="100%" height="20" patternUnits="userSpaceOnUse"><line x1="0" y1="19" x2="100%" y2="19" stroke="#C8B48A" stroke-width=".7"/></pattern></defs>
+    <rect width="100%" height="100%" fill="url(#rp4)"/>
+    <line x1="15%" y1="0" x2="15%" y2="100%" stroke="#D4884C" stroke-width=".5" opacity=".4"/>
+  </svg>
+  <canvas class="sc" id="c3"></canvas>
+  <div class="gn" style="-webkit-text-stroke:1px rgba(200,180,138,.06);">04</div>
+  <!-- Letter fragments scattered -->
+  <div class="qf" style="top:5%;left:20%;font-size:clamp(14px,4.5vw,26px);color:rgba(200,180,138,.5);">Caro Pai,</div>
+  <div class="qf" style="top:13%;left:20%;font-size:clamp(9px,2.5vw,12px);color:rgba(200,180,138,.3);max-width:60%;line-height:1.6;">recentemente me perguntaste por que afirmo ter medo de ti.</div>
+  <div class="qf" style="top:22%;left:20%;font-size:clamp(9px,2.5vw,12px);color:rgba(200,180,138,.2);max-width:55%;line-height:1.6;">Como de costume, não soube dar nenhuma resposta.</div>
+  <div class="mf" style="top:32%;right:5%;font-size:clamp(7px,2vw,9px);color:rgba(176,144,112,.3);">PRAGA · NOV. 1919 · NUNCA ENTREGUE</div>
+  <div class="qf" style="top:40%;left:5%;font-size:clamp(28px,9vw,52px);color:rgba(200,180,138,.06);font-weight:700;filter:url(#fg);">ANGÚSTIA</div>
+  <div class="qf" style="top:50%;left:20%;font-size:clamp(9px,2.5vw,12px);color:rgba(200,180,138,.25);max-width:55%;line-height:1.6;font-style:normal;">Às vezes imagino o mapa do mundo estendido e tu deitado em cima dele.</div>
+  <div class="qf" style="top:62%;right:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(176,144,112,.3);text-align:right;filter:url(#fg);">45 páginas. Uma vida.</div>
+  <!-- Main title -->
+  <div style="position:absolute;bottom:0;left:0;right:0;padding:0 5% clamp(60px,12vh,90px);">
+    <div style="font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(30px,9.5vw,68px);line-height:.85;color:rgba(200,180,138,.65);">Cartas<br>ao Pai</div>
+    <div style="font-family:'Space Mono',monospace;font-size:clamp(8px,2.2vw,10px);letter-spacing:.25em;color:rgba(176,144,112,.35);margin-top:10px;">FRANZ KAFKA · 1883–1924 · PRAGA</div>
+    <div style="font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(12px,3.5vw,17px);color:rgba(200,180,138,.45);margin-top:8px;line-height:1.5;filter:url(#fg);">"Escrevi tudo. Nada chegou até ti."</div>
+  </div>
+</div>
+
+<!-- ══ 05 — OS DEMÔNIOS ══ -->
+<div class="scene" style="background:linear-gradient(160deg,#0A0000 0%,#1E0400 40%,#3A0600 65%,#1E0200 100%);">
+  <canvas class="sc" id="c4"></canvas>
+  <div class="gn" style="-webkit-text-stroke:1px rgba(200,40,20,.08);">05</div>
+  <!-- Fire fragments -->
+  <div class="qf" style="top:5%;left:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(200,100,40,.4);">Stavrogin · Verkhovénski · Kirillov</div>
+  <div class="qf" style="top:11%;right:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(180,60,20,.3);text-align:right;">Rússia · 1872</div>
+  <div class="qf" style="top:18%;left:5%;font-size:clamp(10px,3vw,14px);color:rgba(200,100,40,.35);max-width:65%;line-height:1.5;">Começou com a premissa de que as ideias podem possuir os homens como demônios.</div>
+  <div class="qf" style="top:30%;left:5%;font-size:clamp(32px,10vw,58px);color:rgba(180,30,0,.12);font-weight:700;letter-spacing:-.03em;">NIILISMO</div>
+  <div class="mf" style="top:42%;right:5%;font-size:clamp(7px,2vw,9px);color:rgba(200,100,40,.3);">DOSTOIÉVSKI · 1821–1881 · 768 PÁG.</div>
+  <div class="qf" style="top:50%;left:5%;font-size:clamp(10px,3vw,14px);color:rgba(200,100,40,.4);max-width:70%;line-height:1.5;">"A liberdade não é ser livre de Deus, é ser livre com Deus."</div>
+  <div class="qf" style="top:63%;right:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(180,60,20,.3);text-align:right;">Kirillov disse que mataria a si mesmo para provar que era livre.</div>
+  <!-- Main title -->
+  <div style="position:absolute;bottom:0;left:0;right:0;padding:0 5% clamp(60px,12vh,90px);">
+    <div style="font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(46px,15vw,110px);line-height:.82;letter-spacing:-.04em;color:#C42010;text-shadow:0 0 60px rgba(200,40,10,.35);">OS<br>DEMÔNIOS</div>
+    <div style="font-family:'Space Mono',monospace;font-size:clamp(8px,2.2vw,10px);letter-spacing:.25em;color:rgba(200,100,40,.4);margin-top:10px;">FIÓDOR DOSTOIÉVSKI · 1872</div>
+    <div style="font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(12px,3.5vw,17px);color:rgba(200,100,40,.5);margin-top:8px;line-height:1.5;">"Não era ele que perseguia a ideia. Era ela que o carregava."</div>
+  </div>
+</div>
+
+<!-- ══ 06 — O ADOLESCENTE ══ -->
+<div class="scene" style="background:linear-gradient(155deg,#080E1C 0%,#111E30 45%,#091428 100%);">
+  <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.06;" xmlns="http://www.w3.org/2000/svg">
+    <defs><pattern id="sk6" x="0" y="0" width="50" height="50" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><line x1="0" y1="0" x2="0" y2="50" stroke="#4A7FA5" stroke-width=".8"/></pattern></defs>
+    <rect width="100%" height="100%" fill="url(#sk6)"/>
+  </svg>
+  <canvas class="sc" id="c5"></canvas>
+  <div class="gn" style="-webkit-text-stroke:1px rgba(74,127,165,.07);">06</div>
+  <!-- Fragments of formation -->
+  <div class="qf" style="top:5%;left:5%;font-size:clamp(10px,3vw,14px);color:rgba(74,127,165,.5);">Arkadi Dolgorúki.</div>
+  <div class="qf" style="top:12%;right:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(74,127,165,.3);text-align:right;">Filho ilegítimo. Sonhador. Obstinado.</div>
+  <div class="qf" style="top:20%;left:5%;font-size:clamp(10px,3vw,14px);color:rgba(100,160,200,.35);max-width:65%;line-height:1.5;">"Minha ideia é tornar-me Rothschild."</div>
+  <div class="qf" style="top:32%;left:5%;font-size:clamp(26px,8vw,46px);color:rgba(74,127,165,.08);font-weight:700;">FORMAÇÃO</div>
+  <div class="mf" style="top:42%;right:5%;font-size:clamp(7px,2vw,9px);color:rgba(74,127,165,.3);">1875 · DOSTOIÉVSKI · MENOS LIDO</div>
+  <div class="qf" style="top:50%;left:5%;font-size:clamp(10px,3vw,13px);color:rgba(100,160,200,.35);max-width:70%;line-height:1.5;">Não pela riqueza em si. Pela prova de que era possível.</div>
+  <div class="qf" style="top:62%;right:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(74,127,165,.28);text-align:right;">O pai ausente que molda tudo.</div>
+  <!-- Main title -->
+  <div style="position:absolute;bottom:0;left:0;right:0;padding:0 5% clamp(60px,12vh,90px);">
+    <div style="font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(44px,14vw,100px);line-height:.82;letter-spacing:-.03em;color:#4A7FA5;mix-blend-mode:screen;">O<br>ADOLESCENTE</div>
+    <div style="font-family:'Space Mono',monospace;font-size:clamp(8px,2.2vw,10px);letter-spacing:.25em;color:rgba(74,127,165,.4);margin-top:10px;">FIÓDOR DOSTOIÉVSKI · 1875</div>
+    <div style="font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(12px,3.5vw,17px);color:rgba(100,160,200,.5);margin-top:8px;line-height:1.5;">"Ainda não. Mas logo."</div>
+  </div>
+</div>
+
+<!-- ══ 07 — CONFISSÕES ══ -->
+<div class="scene" style="background:linear-gradient(160deg,#100800 0%,#2A1400 35%,#1A0C00 70%,#0A0500 100%);">
+  <div style="position:absolute;top:-8%;left:50%;transform:translateX(-50%);width:min(220px,56vw);height:115%;background:linear-gradient(180deg,rgba(212,140,30,.28) 0%,rgba(212,140,30,.06) 65%,transparent 100%);clip-path:polygon(28% 0%,72% 0%,86% 100%,14% 100%);filter:blur(22px);pointer-events:none;"></div>
+  <canvas class="sc" id="c6"></canvas>
+  <div class="gn" style="-webkit-text-stroke:1px rgba(212,140,30,.07);">07</div>
+  <!-- Latin + confessional fragments -->
+  <div class="qf" style="top:5%;left:5%;font-size:clamp(8px,2.2vw,10px);color:rgba(212,140,30,.4);font-style:normal;letter-spacing:.25em;">SERO TE AMAVI · CARTHAGO · 397</div>
+  <div class="qf" style="top:11%;left:5%;font-size:clamp(11px,3.2vw,16px);color:rgba(240,200,100,.45);max-width:65%;line-height:1.5;">"Tarde te amei, beleza tão antiga e tão nova."</div>
+  <div class="qf" style="top:22%;right:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(212,140,30,.3);text-align:right;max-width:50%;line-height:1.5;">Nosso coração está inquieto até que descanse em Ti.</div>
+  <div class="qf" style="top:32%;left:5%;font-size:clamp(26px,8vw,46px);color:rgba(212,140,30,.07);font-weight:700;letter-spacing:.02em;">BUSCA</div>
+  <div class="mf" style="top:42%;right:5%;font-size:clamp(7px,2vw,9px);color:rgba(212,140,30,.28);">397 D.C. · 13 LIVROS · LATIM</div>
+  <div class="qf" style="top:50%;left:5%;font-size:clamp(10px,3vw,13px);color:rgba(240,200,100,.35);max-width:70%;line-height:1.5;">Confessava a um Deus que já sabia de tudo. Mas escrever era necessário.</div>
+  <div class="qf" style="top:63%;right:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(212,140,30,.28);text-align:right;">Hipona · Milão · Roma · o caminho de volta.</div>
+  <!-- Main title -->
+  <div style="position:absolute;bottom:0;left:0;right:0;padding:0 5% clamp(60px,12vh,90px);">
+    <div style="font-family:'Playfair Display',serif;font-weight:900;font-style:italic;font-size:clamp(50px,16vw,116px);line-height:.82;letter-spacing:-.02em;color:#D48C1E;text-shadow:0 0 70px rgba(212,140,30,.3);">CONFISSÕES</div>
+    <div style="font-family:'Space Mono',monospace;font-size:clamp(8px,2.2vw,10px);letter-spacing:.25em;color:rgba(212,140,30,.4);margin-top:10px;">SANTO AGOSTINHO · 354–430 D.C.</div>
+    <div style="font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(12px,3.5vw,17px);color:rgba(240,200,100,.45);margin-top:8px;line-height:1.5;">"A primeira autobiografia do Ocidente."</div>
+  </div>
+</div>
+
+<!-- ══ 08 — O JOGADOR ══ -->
+<div class="scene" style="background:linear-gradient(160deg,#020E06 0%,#041A0A 45%,#020C05 100%);">
+  <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.07;" xmlns="http://www.w3.org/2000/svg">
+    <defs><pattern id="felt8" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 10 Q5 0 10 10 Q15 20 20 10" fill="none" stroke="#1F6B35" stroke-width=".7"/></pattern></defs>
+    <rect width="100%" height="100%" fill="url(#felt8)"/>
+  </svg>
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 65% 65% at 50% 50%,transparent 0%,rgba(0,0,0,.8) 100%);"></div>
+  <canvas class="sc" id="c7"></canvas>
+  <div class="gn" style="-webkit-text-stroke:1px rgba(200,168,51,.07);">08</div>
+  <!-- Casino fragments -->
+  <div class="qf" style="top:5%;left:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(200,168,51,.4);">Roulette. Trente et quarante.</div>
+  <div id="prob" style="position:absolute;top:5%;right:5%;font-family:'Space Mono',monospace;font-size:clamp(28px,9vw,52px);color:rgba(200,168,51,.55);letter-spacing:.04em;text-align:right;text-shadow:0 0 20px rgba(200,168,51,.3);">37%</div>
+  <div class="qf" style="top:20%;left:5%;font-size:clamp(10px,3vw,13px);color:rgba(200,168,51,.35);max-width:70%;line-height:1.5;">"Ele sabia que ia perder. Por isso apostava duas vezes."</div>
+  <div class="qf" style="top:31%;left:5%;font-size:clamp(26px,8vw,46px);color:rgba(200,168,51,.07);font-weight:700;">ALEXEI</div>
+  <div class="mf" style="top:40%;right:5%;font-size:clamp(7px,2vw,9px);color:rgba(200,168,51,.28);">1866 · WIESBADEN · ESCRITO EM 26 DIAS</div>
+  <div class="qf" style="top:48%;left:5%;font-size:clamp(10px,3vw,13px);color:rgba(200,168,51,.38);max-width:72%;line-height:1.5;">Escrito em 26 dias. Dostoiévski devia o manuscrito ou perderia os direitos de todas suas obras.</div>
+  <div class="qf" style="top:62%;right:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(200,168,51,.3);text-align:right;">A próxima aposta é sempre a que muda tudo.</div>
+  <!-- Main title -->
+  <div style="position:absolute;bottom:0;left:0;right:0;padding:0 5% clamp(60px,12vh,90px);">
+    <div style="font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(46px,15vw,110px);line-height:.82;letter-spacing:-.03em;color:#C8A833;text-shadow:0 0 40px rgba(200,168,51,.4);">O JOGADOR</div>
+    <div style="font-family:'Space Mono',monospace;font-size:clamp(8px,2.2vw,10px);letter-spacing:.25em;color:rgba(200,168,51,.35);margin-top:10px;">DOSTOIÉVSKI · 1866 · ESCRITO EM 26 DIAS</div>
+    <div style="font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(12px,3.5vw,17px);color:rgba(200,168,51,.45);margin-top:8px;line-height:1.5;">"Num cassino, um homem e a probabilidade são inimigos."</div>
+  </div>
+</div>
+
+<!-- ══ 09 — MRS DALLOWAY ══ -->
+<div class="scene" style="background:linear-gradient(155deg,#D0EEE0 0%,#E4F4EC 50%,#C0DDD2 100%);">
+  <canvas class="sc" id="c8" style="mix-blend-mode:multiply;"></canvas>
+  <div class="gn" style="-webkit-text-stroke:1px rgba(61,90,82,.05);">09</div>
+  <!-- Consciousness stream fragments -->
+  <div class="qf" style="top:5%;left:5%;font-size:clamp(10px,3vw,14px);color:rgba(50,80,70,.4);max-width:60%;line-height:1.6;">ela diria que ela mesma comprava as flores.</div>
+  <div class="qf" style="top:14%;right:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(50,80,70,.3);text-align:right;">uma manhã de junho · Londres · 1923</div>
+  <div class="qf" style="top:22%;left:5%;font-size:clamp(10px,3vw,13px);color:rgba(50,80,70,.32);max-width:65%;line-height:1.5;">Havia algo de terrível no que as pessoas pensavam sobre ela.</div>
+  <div class="qf" style="top:32%;left:5%;font-size:clamp(26px,8vw,46px);color:rgba(61,90,82,.08);font-weight:700;">CLARISSA</div>
+  <div class="mf" style="top:42%;right:5%;font-size:clamp(7px,2vw,9px);color:rgba(50,80,70,.25);">1925 · WOOLF · STREAM OF CONSCIOUSNESS</div>
+  <div class="qf" style="top:50%;left:5%;font-size:clamp(10px,3vw,13px);color:rgba(50,80,70,.35);max-width:72%;line-height:1.5;">Em algum lugar de Londres, um desconhecido morria pensando nas mesmas flores.</div>
+  <div class="qf" style="top:63%;right:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(50,80,70,.28);text-align:right;max-width:50%;line-height:1.4;">A festa era para os outros. A janela era para si.</div>
+  <!-- Main title -->
+  <div style="position:absolute;bottom:0;left:0;right:0;padding:0 5% clamp(60px,12vh,90px);">
+    <div style="font-family:'Playfair Display',serif;font-weight:300;font-size:clamp(44px,14vw,100px);line-height:.82;letter-spacing:-.03em;color:#3D5A52;">Mrs<br>Dalloway</div>
+    <div style="font-family:'Space Mono',monospace;font-size:clamp(8px,2.2vw,10px);letter-spacing:.25em;color:rgba(61,90,82,.4);margin-top:10px;">VIRGINIA WOOLF · 1882–1941 · 1925</div>
+    <div style="font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(12px,3.5vw,17px);color:rgba(61,90,82,.5);margin-top:8px;line-height:1.5;">"O coração, o amor, a vida — nada disso pode ser partilhado."</div>
+  </div>
+</div>
+
+<!-- ══ 10 — PASSEIO AO FAROL ══ -->
+<div class="scene" style="background:linear-gradient(180deg,#030C18 0%,#071828 40%,#09182A 70%,#030B16 100%);">
+  <canvas class="sc" id="c9"></canvas>
+  <div class="gn" style="-webkit-text-stroke:1px rgba(74,127,160,.07);">10</div>
+  <!-- Memory fragments -->
+  <div class="qf" style="top:5%;left:5%;font-size:clamp(10px,3vw,14px);color:rgba(180,210,228,.4);max-width:60%;line-height:1.5;">"Sim, claro, se o tempo estiver bom amanhã."</div>
+  <div class="qf" style="top:14%;right:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(180,210,228,.25);text-align:right;">O amanhã levou dez anos.</div>
+  <div class="qf" style="top:22%;left:5%;font-size:clamp(10px,3vw,13px);color:rgba(180,210,228,.3);max-width:65%;line-height:1.5;">James Ramsay tinha seis anos. Mrs. Ramsay prometeu.</div>
+  <div class="qf" style="top:32%;left:5%;font-size:clamp(26px,8vw,46px);color:rgba(74,127,160,.08);font-weight:700;">TEMPO</div>
+  <div class="mf" style="top:40%;right:5%;font-size:clamp(7px,2vw,9px);color:rgba(180,210,228,.22);">1927 · WOOLF · HEBRIDES · ESCÓCIA</div>
+  <div class="qf" style="top:48%;left:5%;font-size:clamp(10px,3vw,13px);color:rgba(180,210,228,.32);max-width:72%;line-height:1.5;">O farol está sempre no mesmo lugar. São as pessoas que mudam.</div>
+  <div class="qf" style="top:62%;right:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(180,210,228,.25);text-align:right;">Parte II: O Tempo Passa. 10 anos em 20 páginas.</div>
+  <!-- Main title -->
+  <div style="position:absolute;bottom:0;left:0;right:0;padding:0 5% clamp(60px,12vh,90px);">
+    <div style="font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(36px,11vw,80px);line-height:.85;letter-spacing:-.02em;color:#E0EEF4;filter:url(#fd);">Passeio<br><span style="font-size:.55em;color:rgba(180,210,228,.6);font-style:italic;">ao</span><br>Farol</div>
+    <div style="font-family:'Space Mono',monospace;font-size:clamp(8px,2.2vw,10px);letter-spacing:.25em;color:rgba(180,210,228,.3);margin-top:10px;">VIRGINIA WOOLF · 1927</div>
+    <div style="font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(12px,3.5vw,17px);color:rgba(180,210,228,.42);margin-top:8px;line-height:1.5;">"E então o farol. Havia chegado. Sim. Estava ali."</div>
+  </div>
+</div>
+
+<!-- ══ 11 — O SOL É PARA TODOS ══ -->
+<div class="scene" style="background:linear-gradient(160deg,#140C02 0%,#1E1204 40%,#120A02 100%);">
+  <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:1;" xmlns="http://www.w3.org/2000/svg">
+    <defs><pattern id="vb11" x="0" y="0" width="130" height="130" patternUnits="userSpaceOnUse" patternTransform="rotate(34)"><rect x="0" y="0" width="52" height="130" fill="#D4A868" opacity=".055"/></pattern></defs>
+    <rect width="100%" height="100%" fill="url(#vb11)"/>
+  </svg>
+  <canvas class="sc" id="c10"></canvas>
+  <div class="gn" style="-webkit-text-stroke:1px rgba(212,168,104,.06);">11</div>
+  <!-- Justice fragments -->
+  <div class="qf" style="top:5%;left:5%;font-size:clamp(10px,3vw,14px);color:rgba(212,168,104,.45);">Maycomb, Alabama.</div>
+  <div class="qf" style="top:12%;right:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(212,168,104,.3);text-align:right;">Atticus Finch.</div>
+  <div class="qf" style="top:20%;left:5%;font-size:clamp(10px,3vw,13px);color:rgba(212,168,104,.38);max-width:68%;line-height:1.5;">"Você nunca entende uma pessoa até enxergar as coisas pelo seu ponto de vista."</div>
+  <div class="qf" style="top:31%;left:5%;font-size:clamp(26px,8vw,46px);color:rgba(212,168,104,.07);font-weight:700;">JUSTIÇA</div>
+  <div class="mf" style="top:40%;right:5%;font-size:clamp(7px,2vw,9px);color:rgba(212,168,104,.25);">1960 · HARPER LEE · PULITZER 1961</div>
+  <div class="qf" style="top:48%;left:5%;font-size:clamp(10px,3vw,13px);color:rgba(212,168,104,.38);max-width:70%;line-height:1.5;">Scout tinha seis anos. O mundo não era justo. Seu pai tentou de qualquer forma.</div>
+  <div class="qf" style="top:62%;right:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(212,168,104,.28);text-align:right;">O sol é para todos. A lei, nem sempre.</div>
+  <!-- Main title -->
+  <div style="position:absolute;bottom:0;left:0;right:0;padding:0 5% clamp(60px,12vh,90px);">
+    <div style="font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(36px,11vw,80px);line-height:.82;letter-spacing:-.03em;color:#D4A868;text-shadow:0 0 50px rgba(212,168,104,.25);">O SOL É<br>PARA TODOS</div>
+    <div style="font-family:'Space Mono',monospace;font-size:clamp(8px,2.2vw,10px);letter-spacing:.25em;color:rgba(212,168,104,.35);margin-top:10px;">HARPER LEE · 1926–2016 · 1960</div>
+    <div style="font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(12px,3.5vw,17px);color:rgba(212,168,104,.45);margin-top:8px;line-height:1.5;">"A coragem não é um homem com uma arma. É saber que você vai perder antes de começar e começar de qualquer jeito."</div>
+  </div>
+</div>
+
+<!-- ══ 12 — CEM ANOS DE SOLIDÃO ══ -->
+<div class="scene" style="background:linear-gradient(155deg,#060200 0%,#140800 40%,#0A0400 100%);">
+  <canvas class="sc" id="c11"></canvas>
+  <div class="gn" style="-webkit-text-stroke:1px rgba(196,122,42,.07);">12</div>
+  <!-- Family tree + Macondo fragments -->
+  <div class="qf" style="top:5%;left:5%;font-size:clamp(10px,3vw,14px);color:rgba(196,122,42,.45);">Muitos anos depois, diante do pelotão de fuzilamento,</div>
+  <div class="qf" style="top:12%;left:5%;font-size:clamp(10px,3vw,14px);color:rgba(196,122,42,.45);">o Coronel Aureliano Buendía havia de recordar</div>
+  <div class="qf" style="top:19%;right:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(196,122,42,.3);text-align:right;">aquela tarde remota.</div>
+  <div class="qf" style="top:28%;left:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(196,122,42,.25);max-width:65%;line-height:1.6;">José Arcádio · Aureliano · José Arcádio · Aureliano · o ciclo.</div>
+  <div class="qf" style="top:38%;left:5%;font-size:clamp(26px,8vw,46px);color:rgba(196,122,42,.08);font-weight:700;">MACONDO</div>
+  <div class="mf" style="top:48%;right:5%;font-size:clamp(7px,2vw,9px);color:rgba(196,122,42,.25);">1967 · GABO · NOBEL 1982 · 448 PÁG.</div>
+  <div class="qf" style="top:56%;left:5%;font-size:clamp(10px,3vw,13px);color:rgba(196,122,42,.38);max-width:70%;line-height:1.5;">Mariposas amarelas apareciam onde Maurício Babilônia estava.</div>
+  <div class="qf" style="top:68%;right:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(196,122,42,.28);text-align:right;">Famílias são eternas. Erros também.</div>
+  <!-- Main title -->
+  <div style="position:absolute;bottom:0;left:0;right:0;padding:0 5% clamp(60px,12vh,90px);">
+    <div style="font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(36px,11vw,80px);line-height:.82;letter-spacing:-.04em;color:#C47A2A;text-shadow:0 0 50px rgba(196,122,42,.3);">CEM ANOS<br>DE SOLIDÃO</div>
+    <div style="font-family:'Space Mono',monospace;font-size:clamp(8px,2.2vw,10px);letter-spacing:.25em;color:rgba(196,122,42,.35);margin-top:10px;">GABRIEL GARCÍA MÁRQUEZ · 1967</div>
+    <div style="font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(12px,3.5vw,17px);color:rgba(196,122,42,.45);margin-top:8px;line-height:1.5;">"Tudo que se faz por amor está além do bem e do mal."</div>
+  </div>
+</div>
+
+<!-- ══ 13 — DOM CASMURRO ══ -->
+<div class="scene" style="background:linear-gradient(160deg,#080604 0%,#120E0A 45%,#060402 100%);">
+  <canvas class="sc" id="c12"></canvas>
+  <div class="gn" style="-webkit-text-stroke:1px rgba(200,168,112,.05);">13</div>
+  <!-- Bentinho's unreliable fragments -->
+  <div class="qf" style="top:5%;left:5%;font-size:clamp(10px,3vw,14px);color:rgba(200,168,112,.45);">Bentinho. Narrador. Réu.</div>
+  <div class="qf" style="top:12%;right:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(200,168,112,.3);text-align:right;">olhos de ressaca.</div>
+  <div class="qf" style="top:20%;left:5%;font-size:clamp(10px,3vw,13px);color:rgba(200,168,112,.35);max-width:68%;line-height:1.5;">"Capitu olhava-me de um modo que…"</div>
+  <div class="qf" style="top:30%;left:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(200,168,112,.25);max-width:60%;line-height:1.6;">O leitor nunca saberá. O narrador decide tudo.</div>
+  <div class="qf" style="top:40%;left:5%;font-size:clamp(26px,8vw,46px);color:rgba(200,168,112,.07);font-weight:700;font-variant:small-caps;">CAPITU</div>
+  <div class="mf" style="top:50%;right:5%;font-size:clamp(7px,2vw,9px);color:rgba(200,168,112,.22);">1899 · MACHADO DE ASSIS · BRÁS CUBAS</div>
+  <div class="qf" style="top:58%;left:5%;font-size:clamp(10px,3vw,13px);color:rgba(200,168,112,.35);max-width:70%;line-height:1.5;">Machado não diz. Esse é o ponto.</div>
+  <div class="qf" style="top:68%;right:.5%;font-size:clamp(7px,1.8vw,9px);color:rgba(200,168,112,.2);writing-mode:vertical-rl;letter-spacing:.2em;">Capitu</div>
+  <!-- Main title -->
+  <div style="position:absolute;bottom:0;left:0;right:0;padding:0 5% clamp(60px,12vh,90px);">
+    <div style="font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(44px,14vw,100px);line-height:.82;letter-spacing:-.03em;font-variant:small-caps;color:#C8A870;text-shadow:0 0 40px rgba(200,168,112,.25);">Dom Casmurro</div>
+    <div style="font-family:'Space Mono',monospace;font-size:clamp(8px,2.2vw,10px);letter-spacing:.25em;color:rgba(200,168,112,.35);margin-top:10px;">MACHADO DE ASSIS · 1839–1908 · 1899</div>
+    <div style="font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(12px,3.5vw,17px);color:rgba(200,168,112,.45);margin-top:8px;line-height:1.5;">"Definitivos e inquietos, esses olhos de ressaca."</div>
+  </div>
+</div>
+
+<!-- ══ 14 — ÁGUA VIVA ══ -->
+<div class="scene" style="background:linear-gradient(160deg,#040810 0%,#060C18 45%,#030710 100%);">
+  <canvas class="sc" id="c13"></canvas>
+  <div class="gn" style="-webkit-text-stroke:1px rgba(26,154,181,.07);">14</div>
+  <!-- Clarice fragments dissolved -->
+  <div class="qf" style="top:5%;left:14%;font-size:clamp(9px,2.5vw,12px);color:rgba(26,154,181,.35);">escrevo</div>
+  <div class="qf" style="top:10%;left:30%;font-size:clamp(32px,10vw,72px);color:rgba(26,154,181,.15);">ao</div>
+  <div class="qf" style="top:8%;right:12%;font-size:clamp(9px,2.5vw,12px);color:rgba(128,208,232,.3);">vivo.</div>
+  <div class="qf" style="top:26%;left:5%;font-size:clamp(10px,3vw,13px);color:rgba(128,208,232,.35);max-width:68%;line-height:1.5;">Não tenho enredo. Tenho visão.</div>
+  <div class="qf" style="top:36%;right:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(26,154,181,.3);text-align:right;">Só existe o instante.</div>
+  <div class="qf" style="top:45%;left:5%;font-size:clamp(26px,8vw,46px);color:rgba(26,154,181,.06);font-weight:700;">AGORA</div>
+  <div class="mf" style="top:55%;right:5%;font-size:clamp(7px,2vw,9px);color:rgba(26,154,181,.22);">1973 · CLARICE · ARTENOVA · 4 VERSÕES</div>
+  <div class="qf" style="top:62%;left:5%;font-size:clamp(10px,3vw,13px);color:rgba(128,208,232,.32);max-width:70%;line-height:1.5;">"É um livro de estado, não de narrativa."</div>
+  <div class="qf" style="bottom:26%;right:5%;font-size:clamp(8px,2.2vw,10px);color:rgba(26,154,181,.2);text-align:right;">IT · ISTO · AGORA</div>
+  <!-- Main title -->
+  <div style="position:absolute;bottom:0;left:0;right:0;padding:0 5% clamp(60px,12vh,90px);">
+    <div style="font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(46px,15vw,108px);line-height:.82;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.5px rgba(26,154,181,.75);">ÁGUA VIVA</div>
+    <div style="font-family:'Space Mono',monospace;font-size:clamp(8px,2.2vw,10px);letter-spacing:.25em;color:rgba(26,154,181,.35);margin-top:10px;">CLARICE LISPECTOR · 1973 · BRASIL</div>
+    <div style="font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(12px,3.5vw,17px);color:rgba(128,208,232,.45);margin-top:8px;line-height:1.5;">"O que escrevo é um só pincel molhado de outras cores."</div>
+  </div>
+</div>
+
+<!-- ══ 15 — OLHAI OS LÍRIOS DO CAMPO ══ -->
+<div class="scene" style="background:linear-gradient(160deg,#0A1208 0%,#182216 45%,#0C1A0A 100%);">
+  <canvas class="sc" id="c14"></canvas>
+  <div class="gn" style="-webkit-text-stroke:1px rgba(74,106,58,.07);">15</div>
+  <!-- Lily + autumn fragments -->
+  <div class="qf" style="top:5%;left:5%;font-size:clamp(10px,3vw,14px);color:rgba(74,106,58,.45);font-style:normal;letter-spacing:.1em;">Eugênio.</div>
+  <div class="qf" style="top:11%;right:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(200,168,80,.35);text-align:right;">Olivia. Malvina.</div>
+  <div class="qf" style="top:19%;left:5%;font-size:clamp(10px,3vw,13px);color:rgba(74,106,58,.38);max-width:65%;line-height:1.5;">Um médico que escolhe entre duas mulheres. Dois destinos. Uma única escolha.</div>
+  <div class="qf" style="top:30%;left:5%;font-size:clamp(26px,8vw,46px);color:rgba(74,106,58,.07);font-weight:700;font-style:italic;">ESCOLHA</div>
+  <div class="mf" style="top:40%;right:5%;font-size:clamp(7px,2vw,9px);color:rgba(200,168,80,.25);">1938 · ÉRICO VERÍSSIMO · RS, BRASIL</div>
+  <div class="qf" style="top:48%;left:5%;font-size:clamp(10px,3vw,13px);color:rgba(74,106,58,.38);max-width:70%;line-height:1.5;">"Olhai como crescem os lírios do campo: não trabalham, nem fiam."</div>
+  <div class="qf" style="top:62%;right:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(200,168,80,.28);text-align:right;">Mas os lírios morrem. É inevitável.</div>
+  <!-- Main title -->
+  <div style="position:absolute;bottom:0;left:0;right:0;padding:0 5% clamp(60px,12vh,90px);">
+    <div style="font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(32px,10vw,72px);line-height:.85;letter-spacing:-.02em;color:#4A6A3A;text-shadow:0 0 40px rgba(74,106,58,.2);">Olhai os Lírios<br>do Campo</div>
+    <div style="font-family:'Space Mono',monospace;font-size:clamp(8px,2.2vw,10px);letter-spacing:.25em;color:rgba(74,106,58,.35);margin-top:10px;">ÉRICO VERÍSSIMO · 1905–1975 · 1938</div>
+    <div style="font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(12px,3.5vw,17px);color:rgba(200,168,80,.45);margin-top:8px;line-height:1.5;">"Crescem sem saber que crescem. Morrem sem saber por quê."</div>
+  </div>
+</div>
+
+<!-- ══ 16 — MEMÓRIAS DO SUBSOLO ══ -->
+<div class="scene" style="background:linear-gradient(160deg,#040410 0%,#07070F 45%,#030308 100%);">
+  <canvas class="sc" id="c15"></canvas>
+  <div class="gn" style="-webkit-text-stroke:1px rgba(106,90,122,.08);">16</div>
+  <!-- Underground monologue fragments -->
+  <div class="qf" style="top:5%;left:22%;font-size:clamp(10px,3vw,14px);color:rgba(160,154,176,.5);">Sou um homem doente.</div>
+  <div class="qf" style="top:12%;left:22%;font-size:clamp(9px,2.5vw,12px);color:rgba(160,154,176,.35);">Sou um homem mau.</div>
+  <div class="qf" style="top:18%;left:28%;font-size:clamp(9px,2.5vw,12px);color:rgba(160,154,176,.28);">Sou um homem sem atrativos.</div>
+  <div class="qf" style="top:24%;right:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(106,90,122,.3);text-align:right;">— Creio que tenho uma doença no fígado.</div>
+  <div class="qf" style="top:32%;left:5%;font-size:clamp(26px,8vw,46px);color:rgba(106,90,122,.07);font-weight:700;letter-spacing:.04em;">EU</div>
+  <div class="mf" style="top:40%;right:5%;font-size:clamp(7px,2vw,9px);color:rgba(160,154,176,.22);">1864 · DOSTOIÉVSKI · 1ª PARTE: FILOSOFIA</div>
+  <div class="qf" style="top:48%;left:22%;font-size:clamp(10px,3vw,13px);color:rgba(160,154,176,.35);max-width:60%;line-height:1.5;">O homem do subsolo fala para si mesmo. Mas sabe que você está lendo.</div>
+  <div class="qf" style="top:62%;right:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(106,90,122,.3);text-align:right;">A consciência é uma doença.</div>
+  <!-- Main title -->
+  <div style="position:absolute;bottom:0;left:0;right:0;padding:0 5% clamp(60px,12vh,90px);">
+    <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(36px,11vw,80px);line-height:.82;letter-spacing:-.03em;color:#A09AB0;filter:url(#fg);">Memórias<br>do Subsolo</div>
+    <div style="font-family:'Space Mono',monospace;font-size:clamp(8px,2.2vw,10px);letter-spacing:.25em;color:rgba(160,154,176,.3);margin-top:10px;">DOSTOIÉVSKI · 1864 · 2ª PARTE: NEVE</div>
+    <div style="font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(12px,3.5vw,17px);color:rgba(160,154,176,.42);margin-top:8px;line-height:1.5;">"Juro que estar consciente demais é uma doença."</div>
+  </div>
+</div>
+
+<!-- ══ 17 — ANNA KARENINA ══ -->
+<div class="scene" style="background:linear-gradient(160deg,#06000C 0%,#0E0514 40%,#07020A 100%);">
+  <canvas class="sc" id="c16"></canvas>
+  <div class="gn" style="-webkit-text-stroke:1px rgba(139,58,82,.08);">17</div>
+  <!-- Tolstói fragments + society -->
+  <div class="qf" style="top:5%;left:5%;font-size:clamp(10px,3vw,14px);color:rgba(200,160,176,.45);">Todas as famílias felizes se parecem.</div>
+  <div class="qf" style="top:12%;left:5%;font-size:clamp(10px,3vw,14px);color:rgba(200,160,176,.45);">As infelizes são infelizes cada uma à sua maneira.</div>
+  <div class="qf" style="top:22%;right:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(139,58,82,.4);text-align:right;">Petersburgo · 1878</div>
+  <div class="qf" style="top:30%;left:5%;font-size:clamp(10px,3vw,13px);color:rgba(200,160,176,.32);max-width:65%;line-height:1.5;">Anna descobriu que podia ser feliz. Descobriu também que isso era inadmissível.</div>
+  <div class="qf" style="top:42%;left:5%;font-size:clamp(26px,8vw,46px);color:rgba(139,58,82,.08);font-weight:700;">AMOR</div>
+  <div class="mf" style="top:52%;right:5%;font-size:clamp(7px,2vw,9px);color:rgba(200,160,176,.22);">1878 · TOLSTÓI · 864 PÁG. · SERIAL</div>
+  <div class="qf" style="top:60%;left:5%;font-size:clamp(10px,3vw,13px);color:rgba(200,160,176,.35);max-width:70%;line-height:1.5;">Tolstói disse que Anna merecia o que aconteceu. Seus leitores nunca concordaram.</div>
+  <div class="qf" style="top:73%;right:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(139,58,82,.3);text-align:right;">A neve cobre tudo.</div>
+  <!-- Main title -->
+  <div style="position:absolute;bottom:0;left:0;right:0;padding:0 5% clamp(60px,12vh,90px);">
+    <div style="font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(52px,17vw,124px);line-height:.82;letter-spacing:-.04em;color:#8B3A52;text-shadow:0 0 70px rgba(139,58,82,.4);">Anna</div>
+    <div style="font-family:'Playfair Display',serif;font-weight:300;font-size:clamp(28px,8.5vw,62px);line-height:1;color:rgba(200,160,176,.6);letter-spacing:-.02em;">Karenina</div>
+    <div style="font-family:'Space Mono',monospace;font-size:clamp(8px,2.2vw,10px);letter-spacing:.25em;color:rgba(139,58,82,.35);margin-top:8px;">LIEV TOLSTÓI · 1828–1910 · 1878</div>
+    <div style="font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(12px,3.5vw,17px);color:rgba(200,160,176,.42);margin-top:8px;line-height:1.5;">"Ela não era de nenhuma família feliz."</div>
+  </div>
+</div>
+
+<!-- ══ 18 — O VELHO E O MAR ══ -->
+<div class="scene" style="background:linear-gradient(180deg,#020810 0%,#04111E 48%,#061A2E 52%,#082240 100%);">
+  <div style="position:absolute;top:50%;left:0;right:0;height:1.5px;background:linear-gradient(90deg,transparent,rgba(26,122,140,.6),transparent);"></div>
+  <canvas class="sc" id="c17"></canvas>
+  <div class="gn" style="-webkit-text-stroke:1px rgba(26,122,140,.07);">18</div>
+  <!-- Hemingway sparse fragments -->
+  <div class="qf" style="top:5%;left:5%;font-size:clamp(10px,3vw,14px);color:rgba(200,180,128,.4);">Santiago. 84 dias sem pescar.</div>
+  <div class="qf" style="top:12%;right:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(26,122,140,.4);text-align:right;">O menino acreditava.</div>
+  <div class="qf" style="top:20%;left:5%;font-size:clamp(10px,3vw,13px);color:rgba(200,180,128,.35);max-width:65%;line-height:1.5;">"Um homem pode ser destruído mas não derrotado."</div>
+  <div class="qf" style="top:30%;left:5%;font-size:clamp(26px,8vw,46px);color:rgba(26,122,140,.07);font-weight:700;letter-spacing:.08em;">ESFORÇO</div>
+  <div class="mf" style="top:40%;right:5%;font-size:clamp(7px,2vw,9px);color:rgba(200,180,128,.22);">1952 · HEMINGWAY · PULITZER 53 · NOBEL 54</div>
+  <div class="qf" style="top:48%;left:5%;font-size:clamp(10px,3vw,13px);color:rgba(200,180,128,.35);max-width:70%;line-height:1.5;">Voltou com o esqueleto do peixe. O que pescou não foi o peixe.</div>
+  <div class="qf" style="top:62%;right:5%;font-size:clamp(9px,2.5vw,11px);color:rgba(26,122,140,.3);text-align:right;">O mar não é cruel. O mar não sabe que você existe.</div>
+  <!-- Main title -->
+  <div style="position:absolute;bottom:0;left:0;right:0;padding:0 5% clamp(60px,12vh,90px);">
+    <div style="font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(36px,11vw,80px);line-height:.85;letter-spacing:.12em;color:rgba(26,80,100,.85);mix-blend-mode:screen;text-shadow:0 0 50px rgba(26,122,140,.3);">O VELHO<br><span style="font-size:.52em;letter-spacing:.28em;color:rgba(26,122,140,.7);">E O</span><br>MAR</div>
+    <div style="font-family:'Space Mono',monospace;font-size:clamp(8px,2.2vw,10px);letter-spacing:.25em;color:rgba(200,180,128,.35);margin-top:8px;">ERNEST HEMINGWAY · 1899–1961 · 1952</div>
+    <div style="font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(12px,3.5vw,17px);color:rgba(200,180,128,.42);margin-top:8px;line-height:1.5;">"Mas o homem não foi feito para a derrota."</div>
+  </div>
+</div>
+
+</div><!-- /track -->
+
+<!-- NAV -->
+<div id="np"><svg viewBox="0 0 20 20"><polyline points="13,3 5,10 13,17" stroke="rgba(255,255,255,.6)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div id="nn"><svg viewBox="0 0 20 20"><polyline points="7,3 15,10 7,17" stroke="rgba(255,255,255,.6)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div id="prg"></div>
+<div id="ct"></div>
+<div id="snd" aria-label="Ativar/desativar som">
+  <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+    <path d="M2 7L2 13L6 13L11 17L11 3L6 7Z" stroke="rgba(255,255,255,.45)" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
+    <path id="sw" d="M13 7 Q16 10 13 13 M15 5 Q20 10 15 15" stroke="rgba(255,255,255,.35)" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+  </svg>
+</div>
+</div><!-- /app -->
+
+<!-- INFO PANEL -->
+<div id="info">
+  <div id="ic">fechar ×</div>
+  <div id="i-n"></div>
+  <div id="i-title"></div>
+  <div id="i-author"></div>
+  <div class="iline"></div>
+  <div id="i-quote"></div>
+  <div id="i-fact"></div>
+  <div id="i-s1" class="istat"></div>
+  <div id="i-s2" class="istat"></div>
+  <div id="i-s3" class="istat"></div>
+</div>
+
+<!-- FINAL -->
+<div id="final">
+  <div id="fm">Dezoito livros. Dezoito maneiras de ser humano.</div>
+  <div id="fs">— Gabriel Sousa · Jornada Literária</div>
+  <div id="fr">↺ recomeçar</div>
+</div>
+
+<script>
+const BOOKS=[
+  {title:'O Estrangeiro',auth:'Albert Camus',year:'1942',ctry:'Argélia / França',
+   quote:'"Hoje, a mamãe morreu. Ou talvez ontem, não sei."',
+   fact:'Meursault é o herói anti-herói do absurdo: não chora no enterro da mãe, mata um árabe no calor do sol, e é condenado — não pelo crime, mas por sua indiferença. Camus escreveu o livro em 1940, durante a ocupação nazista da França.',
+   s1:'Publicado em 1942 · Gallimard · Paris',s2:'Traduzido para mais de 50 idiomas',s3:'Albert Camus recebeu o Nobel em 1957'},
+  {title:'A Hora da Estrela',auth:'Clarice Lispector',year:'1977',ctry:'Brasil',
+   quote:'"Esta história ocorre em estado de emergência e de calamidade pública."',
+   fact:'O último romance de Clarice, publicado meses antes de sua morte. A capa listava 13 títulos alternativos — ela não conseguia escolher um nome para algo que era muitas coisas ao mesmo tempo. Macabéa, nordestina no Rio, existe sem que ninguém perceba que ela existe.',
+   s1:'96 páginas · publicado em 1977',s2:'13 títulos alternativos na capa original',s3:'Clarice Lispector morreu em dezembro de 1977'},
+  {title:'Ensaio sobre a Cegueira',auth:'José Saramago',year:'1995',ctry:'Portugal',
+   quote:'"Se podes olhar, vê. Se podes ver, repara."',
+   fact:'Uma epidemia de cegueira branca se alastra por uma cidade sem nome. Os únicos personagens com nomes são o "médico" e a "mulher do médico". Saramago elimina vírgulas e separa o diálogo por maiúsculas: a própria pontuação se torna parte da experiência da desorientação.',
+   s1:'Premio Nobel 1998 · Saramago',s2:'Sem vírgulas em diálogos · recurso deliberado',s3:'Publicado em 1995 · Editorial Caminho'},
+  {title:'Carta ao Pai',auth:'Franz Kafka',year:'1919',ctry:'Praga, Boêmia',
+   quote:'"Às vezes imagino o mapa do mundo estendido e tu deitado em cima dele."',
+   fact:'Kafka escreveu esta carta de 45 páginas em uma única sessão em novembro de 1919. A mãe prometeu entregá-la ao pai. Não entregou. Kafka morreu de tuberculose em 1924 sem que o pai jamais a tivesse lido. O pai sobreviveu a Kafka por vários anos.',
+   s1:'45 páginas manuscritas · novembro 1919',s2:'A mãe prometeu entregar — e não entregou',s3:'Publicada postumamente em 1952 · Kafka nunca soube'},
+  {title:'Os Demônios',auth:'Fiódor Dostoiévski',year:'1872',ctry:'Rússia',
+   quote:'"Kirillov disse que quem vence a dor vence o medo, e quem vence o medo se torna Deus."',
+   fact:'Baseado em um crime real: a morte de um estudante por membros de uma célula revolucionária. Dostoiévski queria mostrar que o niilismo era uma forma de possessão — daí o título. Stavrogin é considerado um dos personagens mais complexos da literatura mundial.',
+   s1:'768 páginas · publicado em 1872',s2:'Baseado no assassinato de Ivanov em 1869',s3:'Precursor de Nietzsche e do existencialismo'},
+  {title:'O Adolescente',auth:'Fiódor Dostoiévski',year:'1875',ctry:'Rússia',
+   quote:'"Minha ideia é tornar-me Rothschild."',
+   fact:'O menos lido dos grandes romances de Dostoiévski. Arkadi Dolgorúki é filho ilegítimo que decide acumular dinheiro — não pela riqueza, mas pela prova de que é possível. É um romance de formação sobre a construção da identidade quando a origem é ilegítima.',
+   s1:'Publicado em 1875 · serializado na Diário do Escritor',s2:'Menos lido que os outros grandes romances',s3:'Precede Os Irmãos Karamázov'},
+  {title:'Confissões',auth:'Santo Agostinho',year:'~397 d.C.',ctry:'Norte de África',
+   quote:'"Tarde te amei, beleza tão antiga e tão nova, tarde te amei!"',
+   fact:'A primeira autobiografia do Ocidente. Agostinho escreve diretamente para Deus sobre seus pecados, dúvidas e revelações — e Deus já sabe de tudo, porque Agostinho assim diz. O livro não é para Deus; é para o leitor humano que precisa ver que a busca é possível.',
+   s1:'Escrito ~397 d.C. · 13 livros',s2:'Em latim · influenciou toda a literatura confessional',s3:'Agostinho foi bispo de Hipona até sua morte em 430'},
+  {title:'O Jogador',auth:'Fiódor Dostoiévski',year:'1866',ctry:'Wiesbaden, Alemanha',
+   quote:'"A febre do jogo é uma doença. E como toda doença, ninguém acredita que a tem."',
+   fact:'Escrito em 26 dias para cumprir um contrato impossível: se Dostoiévski não entregasse um romance ao editor Stellóvski até novembro de 1866, perderia os direitos de TODAS as obras futuras por 9 anos. Ele contratou uma estenógrafa — e acabou se casando com ela.',
+   s1:'Escrito em 26 dias · outubro-novembro 1866',s2:'A estenógrafa Anna Snitkina se tornou sua esposa',s3:'Baseado nas próprias experiências do autor em cassinos'},
+  {title:'Mrs Dalloway',auth:'Virginia Woolf',year:'1925',ctry:'Londres, Inglaterra',
+   quote:'"Ela diria que ela mesma compraria as flores."',
+   fact:'Um único dia na vida de Clarissa Dalloway e de Septimus Smith, dois estranhos que nunca se encontram mas cujas histórias espelham a mesma questão: o que é uma vida que valeu a pena ser vivida? Woolf pioneirizou o stream of consciousness antes de Joyce.',
+   s1:'Publicado em 1925 · Hogarth Press',s2:'Estrutura: um único dia · junho de 1923',s3:'Virginia Woolf se afogou no Rio Ouse em 1941'},
+  {title:'Passeio ao Farol',auth:'Virginia Woolf',year:'1927',ctry:'Ilhas Hébridas, Escócia',
+   quote:'"E então o farol. Havia chegado. Sim. Estava ali."',
+   fact:'A família Ramsay planeja ir ao farol amanhã. O amanhã leva dez anos para chegar. A Parte II — "O Tempo Passa" — descreve uma década em 20 páginas, durante as quais mortes cruciais acontecem entre parênteses, como se a vida fosse apenas uma nota de rodapé do tempo.',
+   s1:'Publicado em 1927 · Hogarth Press',s2:'Parte II: "O Tempo Passa" — 10 anos em 20 páginas',s3:'Inspirado na infância de Woolf nas Hébridas'},
+  {title:'O Sol é para Todos',auth:'Harper Lee',year:'1960',ctry:'Alabama, EUA',
+   quote:'"Você nunca entende uma pessoa até considerar as coisas pelo ponto de vista dela."',
+   fact:'Harper Lee publicou apenas dois romances em 88 anos de vida, e o primeiro ganhou o Pulitzer. Scout Finch tem seis anos e não entende por que o pai está defendendo um homem negro num tribunal do Alabama de 1936. Atticus Finch é um dos maiores personagens da literatura americana.',
+   s1:'Publicado em julho de 1960',s2:'Prêmio Pulitzer em 1961',s3:'Harper Lee deu poucas entrevistas na vida · reclusa'},
+  {title:'Cem Anos de Solidão',auth:'Gabriel García Márquez',year:'1967',ctry:'Colômbia / México',
+   quote:'"Muitos anos depois, diante do pelotão de fuzilamento, o Coronel Aureliano Buendía havia de recordar aquela tarde remota."',
+   fact:'García Márquez teve a ideia da primeira frase enquanto dirigia para uma viagem de férias. Voltou para casa, passou 18 meses escrevendo sem parar. A família acumulou dívidas que levaram anos para pagar. O livro foi recusado por várias editoras antes de ser aceito.',
+   s1:'Publicado em 1967 · Editorial Sudamericana',s2:'Nobel de Literatura em 1982',s3:'5.000 exemplares na 1ª edição · hoje 50+ milhões vendidos'},
+  {title:'Dom Casmurro',auth:'Machado de Assis',year:'1899',ctry:'Rio de Janeiro, Brasil',
+   quote:'"Olhos de ressaca — definitivos e inquietos."',
+   fact:'Bentinho, o narrador, conta a própria história — mas é o réu no próprio julgamento. Machado nunca diz se Capitu traiu ou não. Essa ambiguidade é intencional: o livro é sobre o poder do narrador de construir a realidade. Você acredita no que Bentinho quer que você acredite.',
+   s1:'Publicado em 1899 · Garnier · Rio de Janeiro',s2:'Capitu — o maior mistério da literatura brasileira',s3:'Machado de Assis era epilético, mestiço e autodidata'},
+  {title:'Água Viva',auth:'Clarice Lispector',year:'1973',ctry:'Brasil',
+   quote:'"O que escrevo é um só pincel molhado de outras cores."',
+   fact:'Clarice escreveu e destruiu quatro versões anteriores ao longo de quatro anos. Não tem enredo, personagens, ou trama. É o ato puro de escrever existindo em tempo real — a narradora escreve para alguém que não vai ler, porque a escrita é o único instante que não pode ser possuído.',
+   s1:'4 versões anteriores destruídas · 1968–1973',s2:'Sem enredo · sem linearidade · puro presente',s3:'Publicado em 1973 pela Artenova'},
+  {title:'Olhai os Lírios do Campo',auth:'Érico Veríssimo',year:'1938',ctry:'Rio Grande do Sul, Brasil',
+   quote:'"Crescem sem saber que crescem."',
+   fact:'Eugênio, médico, abandona Olivia — mulher pobre que o amou quando ele não tinha nada — para casar com Malvina, mulher rica. A narrativa o persegue com essa escolha. Veríssimo disse que escreveu o livro para mostrar que as escolhas que fazemos nos definem mais do que acreditamos.',
+   s1:'Publicado em 1938 · Globo · Porto Alegre',s2:'Um dos romances mais vendidos da literatura gaúcha',s3:'Veríssimo também escreveu O Tempo e o Vento'},
+  {title:'Memórias do Subsolo',auth:'Fiódor Dostoiévski',year:'1864',ctry:'Rússia',
+   quote:'"Juro que estar consciente demais é uma doença, uma doença de verdade."',
+   fact:'O homem do subsolo é o primeiro anti-herói verdadeiramente moderno: ele sabe que está se comportando mal, analisa esse conhecimento, e continua se comportando mal. Nietzsche, Freud, Sartre e Camus todos citaram este livro como fundante. É o nascimento da subjetividade moderna.',
+   s1:'Publicado em 1864 · a Época',s2:'Precursor do existencialismo e da psicanálise',s3:'Nietzsche e Freud o citaram como fundante'},
+  {title:'Anna Karenina',auth:'Liev Tolstói',year:'1878',ctry:'Rússia',
+   quote:'"Todas as famílias felizes se parecem. As infelizes são infelizes cada uma à sua maneira."',
+   fact:'Tolstói chamou o projeto de "besteira vulgar" em cartas enquanto o escrevia. Levou quatro anos e mais de 580 personagens nomeados. Anos depois disse que era a única obra da qual realmente se orgulhava. Ele próprio era profundamente infeliz no casamento enquanto escrevia sobre Anna.',
+   s1:'Serializado 1875–1877 · Mensageiro Russo',s2:'864 páginas · 580+ personagens nomeados',s3:'Tolstói odiou o livro enquanto escrevia'},
+  {title:'O Velho e o Mar',auth:'Ernest Hemingway',year:'1952',ctry:'Cuba / Oceano Atlântico',
+   quote:'"Um homem pode ser destruído, mas não derrotado."',
+   fact:'Hemingway escreveu o livro em Cuba em 1951, em 8 semanas. Santiago é um pescador cubano que luta durante 3 dias no oceano com o maior peixe de sua vida — e volta para casa com o esqueleto. O que ele trouxe de volta não era peixe. Era prova.',
+   s1:'Publicado em setembro de 1952',s2:'Prêmio Pulitzer 1953 · Nobel de Literatura 1954',s3:'Escrito em 8 semanas · Cuba · 1951'}
+];
+
+let cur=0, inTrans=false, soundOn=false, audioCtx=null, curSnd=null;
+let lpTimer=null;
+const TOTAL=18;
+
+const track=document.getElementById('track');
+const prg=document.getElementById('prg');
+const ct=document.getElementById('ct');
+const sndBtn=document.getElementById('snd');
+const sw=document.getElementById('sw');
+const info=document.getElementById('info');
+const finalDiv=document.getElementById('final');
+const np=document.getElementById('np');
+const nn=document.getElementById('nn');
+
+// Build progress dots
+for(let i=0;i<TOTAL;i++){
+  const d=document.createElement('div');
+  d.className='pd'; d.dataset.i=i;
+  d.addEventListener('click',()=>goTo(i));
+  prg.appendChild(d);
+}
+
+// Entry
+function start(){
+  document.getElementById('entry').classList.add('out');
+  setTimeout(()=>{
+    document.getElementById('entry').style.display='none';
+    document.getElementById('app').style.display='block';
+    goTo(0,true);
+    [prg,ct,sndBtn,np,nn].forEach(el=>el.classList.add('v'));
+  },900);
+}
+document.getElementById('e-cta').addEventListener('click',start);
+document.getElementById('e-cta').addEventListener('touchend',e=>{e.preventDefault();start();});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&document.getElementById('entry').style.display!=='none')start();});
+initEntryCanvas();
+
+// Navigation
+function goTo(n,instant){
+  if(inTrans&&!instant)return;
+  if(n<0||n>=TOTAL){triggerFinal();return;}
+  inTrans=true; stopCanvas();
+  cur=n;
+  track.style.transition=instant?'none':'transform .42s cubic-bezier(.77,0,.18,1)';
+  track.style.transform=`translateX(${-n*100}vw)`;
+  updateUI();
+  startCanvas(n);
+  if(soundOn)playSound(n);
+  setTimeout(()=>inTrans=false,500);
+}
+function next(){if(cur<TOTAL-1)goTo(cur+1);else triggerFinal();}
+function prev(){if(cur>0)goTo(cur-1);}
+nn.addEventListener('click',next);
+np.addEventListener('click',prev);
+window.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')next();
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp')prev();
+  if(e.key==='Escape')hideInfo();
+});
+
+// Swipe
+let tx=0,ty=0,ts=0;
+document.getElementById('app').addEventListener('touchstart',e=>{
+  tx=e.touches[0].clientX; ty=e.touches[0].clientY; ts=Date.now();
+  lpTimer=setTimeout(()=>showInfo(),680);
+},{passive:true});
+document.getElementById('app').addEventListener('touchmove',e=>{
+  clearTimeout(lpTimer); lpTimer=null;
+  const dx=Math.abs(e.touches[0].clientX-tx);
+  const dy=Math.abs(e.touches[0].clientY-ty);
+  if(dx>10&&dx>dy)e.preventDefault();
+},{passive:false});
+document.getElementById('app').addEventListener('touchend',e=>{
+  clearTimeout(lpTimer); lpTimer=null;
+  const dx=e.changedTouches[0].clientX-tx;
+  const dy=e.changedTouches[0].clientY-ty;
+  const dt=Date.now()-ts;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4&&dt<400){
+    if(dx<0)next(); else prev();
+    if(navigator.vibrate)navigator.vibrate(8);
+  }
+},{passive:true});
+
+function updateUI(){
+  document.querySelectorAll('.pd').forEach((d,i)=>d.classList.toggle('on',i===cur));
+  ct.textContent=`${String(cur+1).padStart(2,'0')} / ${String(TOTAL).padStart(2,'0')}`;
+  // Animate probability counter on scene 8
+  if(cur===7){
+    const el=document.getElementById('prob');
+    if(el){let v=37;const iv=setInterval(()=>{v=Math.floor(Math.random()*100);el.textContent=v+'%';if(Math.random()<.08)clearInterval(iv);},3500);}
+  }
+}
+
+// Info panel
+function showInfo(){
+  if(info.classList.contains('open'))return;
+  const b=BOOKS[cur];
+  document.getElementById('i-n').textContent=`${String(cur+1).padStart(2,'0')} DE ${String(TOTAL).padStart(2,'0')}`;
+  document.getElementById('i-title').textContent=b.title;
+  document.getElementById('i-author').textContent=`${b.auth} · ${b.year} · ${b.ctry}`;
+  document.getElementById('i-quote').textContent=b.quote;
+  document.getElementById('i-fact').textContent=b.fact;
+  document.getElementById('i-s1').textContent=`→  ${b.s1}`;
+  document.getElementById('i-s2').textContent=`→  ${b.s2}`;
+  document.getElementById('i-s3').textContent=`→  ${b.s3}`;
+  info.classList.add('open');
+  if(navigator.vibrate)navigator.vibrate([10,5,10]);
+}
+function hideInfo(){info.classList.remove('open');}
+document.getElementById('ic').addEventListener('click',hideInfo);
+document.getElementById('ic').addEventListener('touchend',e=>{e.preventDefault();hideInfo();});
+
+// Sound
+sndBtn.addEventListener('click',toggleSnd);
+sndBtn.addEventListener('touchend',e=>{e.preventDefault();toggleSnd();});
+function toggleSnd(){
+  soundOn=!soundOn; sw.style.opacity=soundOn?'.8':'0';
+  if(soundOn){if(!audioCtx){audioCtx=new(window.AudioContext||window.webkitAudioContext)();}if(audioCtx.state==='suspended')audioCtx.resume();playSound(cur);}
+  else stopSnd();
+  if(navigator.vibrate)navigator.vibrate(8);
+}
+function stopSnd(){if(curSnd){try{curSnd.forEach(n=>{try{n.disconnect();}catch(e){}});}catch(e){}curSnd=null;}}
+function playSound(n){
+  stopSnd(); if(!audioCtx||!soundOn)return;
+  const m=[mHeat,mType,mSss,mPaper,mFire,mMorph,mDust,mCasino,mBell,mWave,mWind,mJungle,mClock,mWater,mLeaves,mUnder,mTrain,mSea];
+  if(m[n])curSnd=m[n]();
+}
+
+// Sound generators
+function mHeat(){
+  try{
+    const b=audioCtx.sampleRate*2,buf=audioCtx.createBuffer(1,b,audioCtx.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<b;i++)d[i]=Math.random()*2-1;
+    const s=audioCtx.createBufferSource();s.buffer=buf;s.loop=true;
+    const f=audioCtx.createBiquadFilter();f.type='bandpass';f.frequency.value=2000;f.Q.value=0.2;
+    const g=audioCtx.createGain();g.gain.value=0.025;
+    s.connect(f);f.connect(g);g.connect(audioCtx.destination);s.start();return[g];
+  }catch(e){return[];}
+}
+function mType(){
+  const nodes=[];function clk(){if(!soundOn||!audioCtx)return;try{
+    const b=audioCtx.sampleRate*.04,buf=audioCtx.createBuffer(1,b,audioCtx.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<b;i++)d[i]=(Math.random()*2-1)*(1-i/b);
+    const s=audioCtx.createBufferSource();const f=audioCtx.createBiquadFilter();f.type='highpass';f.frequency.value=1200;
+    const g=audioCtx.createGain();g.gain.value=0.035;
+    s.buffer=buf;s.connect(f);f.connect(g);g.connect(audioCtx.destination);s.start();
+  }catch(e){}}
+  clk();const iv=setInterval(()=>{const n=Math.floor(2+Math.random()*4);for(let i=0;i<n;i++)setTimeout(clk,i*115);},2e3+Math.random()*1500);
+  return[{disconnect:()=>clearInterval(iv)}];
+}
+function mSss(){
+  try{
+    const b=audioCtx.sampleRate*2,buf=audioCtx.createBuffer(1,b,audioCtx.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<b;i++)d[i]=(Math.random()*2-1)*.3;
+    const s=audioCtx.createBufferSource();s.buffer=buf;s.loop=true;
+    const f=audioCtx.createBiquadFilter();f.type='highpass';f.frequency.value=800;
+    const g=audioCtx.createGain();g.gain.value=0.03;
+    s.connect(f);f.connect(g);g.connect(audioCtx.destination);s.start();return[g];
+  }catch(e){return[];}
+}
+function mPaper(){
+  const nodes=[];function cr(){if(!soundOn||!audioCtx)return;try{
+    const b=audioCtx.sampleRate*.12,buf=audioCtx.createBuffer(1,b,audioCtx.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<b;i++)d[i]=(Math.random()*2-1)*(1-i/b);
+    const s=audioCtx.createBufferSource();const f=audioCtx.createBiquadFilter();f.type='bandpass';f.frequency.value=3000;f.Q.value=.5;
+    const g=audioCtx.createGain();g.gain.value=0.028;
+    s.buffer=buf;s.connect(f);f.connect(g);g.connect(audioCtx.destination);s.start();
+  }catch(e){}}
+  cr();const iv=setInterval(cr,4e3+Math.random()*3e3);return[{disconnect:()=>clearInterval(iv)}];
+}
+function mFire(){
+  try{
+    const b=audioCtx.sampleRate*2,buf=audioCtx.createBuffer(1,b,audioCtx.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<b;i++)d[i]=Math.random()*2-1;
+    const s=audioCtx.createBufferSource();s.buffer=buf;s.loop=true;
+    const f=audioCtx.createBiquadFilter();f.type='bandpass';f.frequency.value=500;f.Q.value=.3;
+    const g=audioCtx.createGain();g.gain.value=0.05;
+    s.connect(f);f.connect(g);g.connect(audioCtx.destination);s.start();return[g];
+  }catch(e){return[];}
+}
+function mMorph(){return mHeat();}
+function mDust(){
+  try{const o=audioCtx.createOscillator();const g=audioCtx.createGain();o.type='sine';o.frequency.value=110;g.gain.value=0.035;o.connect(g);g.connect(audioCtx.destination);o.start();return[g];}catch(e){return[];}
+}
+function mCasino(){
+  const n=[];function rattle(){if(!soundOn||!audioCtx)return;try{
+    const o=audioCtx.createOscillator();const g=audioCtx.createGain();
+    o.type='triangle';o.frequency.value=440+Math.random()*200;
+    g.gain.setValueAtTime(0,audioCtx.currentTime);g.gain.linearRampToValueAtTime(.04,audioCtx.currentTime+.01);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.2);
+    o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.2);
+  }catch(e){}}
+  rattle();const iv=setInterval(rattle,1500+Math.random()*1200);return[{disconnect:()=>clearInterval(iv)}];
+}
+function mBell(){
+  const n=[];function bell(){if(!soundOn||!audioCtx)return;try{
+    const o=audioCtx.createOscillator();const g=audioCtx.createGain();o.type='sine';o.frequency.value=523.25;
+    g.gain.setValueAtTime(0,audioCtx.currentTime);g.gain.linearRampToValueAtTime(.05,audioCtx.currentTime+.01);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+2.5);
+    o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+2.5);
+  }catch(e){}}
+  bell();const iv=setInterval(bell,8e3+Math.random()*4e3);return[{disconnect:()=>clearInterval(iv)}];
+}
+function mWave(){
+  try{
+    const b=audioCtx.sampleRate*3,buf=audioCtx.createBuffer(1,b,audioCtx.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<b;i++){const p=i/b;d[i]=(Math.random()*2-1)*Math.sin(p*Math.PI*6)*.4;}
+    const s=audioCtx.createBufferSource();s.buffer=buf;s.loop=true;
+    const f=audioCtx.createBiquadFilter();f.type='lowpass';f.frequency.value=400;
+    const g=audioCtx.createGain();g.gain.value=0.04;
+    s.connect(f);f.connect(g);g.connect(audioCtx.destination);s.start();return[g];
+  }catch(e){return[];}
+}
+function mWind(){
+  try{
+    const b=audioCtx.sampleRate*2,buf=audioCtx.createBuffer(1,b,audioCtx.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<b;i++)d[i]=(Math.random()*2-1)*.5;
+    const s=audioCtx.createBufferSource();s.buffer=buf;s.loop=true;
+    const f=audioCtx.createBiquadFilter();f.type='bandpass';f.frequency.value=300;f.Q.value=.4;
+    const g=audioCtx.createGain();g.gain.value=0.04;
+    s.connect(f);f.connect(g);g.connect(audioCtx.destination);s.start();return[g];
+  }catch(e){return[];}
+}
+function mJungle(){return mWind();}
+function mClock(){
+  const n=[];function tick(){if(!soundOn||!audioCtx)return;try{
+    const o=audioCtx.createOscillator();const g=audioCtx.createGain();o.type='square';o.frequency.value=880;
+    g.gain.setValueAtTime(0,audioCtx.currentTime);g.gain.linearRampToValueAtTime(.02,audioCtx.currentTime+.005);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.1);
+    o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.1);
+  }catch(e){}}
+  tick();const iv=setInterval(tick,1e3);return[{disconnect:()=>clearInterval(iv)}];
+}
+function mWater(){
+  const n=[];function drop(){if(!soundOn||!audioCtx)return;try{
+    const o=audioCtx.createOscillator();const g=audioCtx.createGain();o.type='sine';
+    o.frequency.setValueAtTime(880,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(220,audioCtx.currentTime+.4);
+    g.gain.setValueAtTime(0,audioCtx.currentTime);g.gain.linearRampToValueAtTime(.05,audioCtx.currentTime+.01);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.4);
+    o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.4);
+  }catch(e){}}
+  drop();const iv=setInterval(drop,2500+Math.random()*2e3);return[{disconnect:()=>clearInterval(iv)}];
+}
+function mLeaves(){return mWind();}
+function mUnder(){
+  try{const o=audioCtx.createOscillator();const g=audioCtx.createGain();o.type='sawtooth';o.frequency.value=55;g.gain.value=0.03;o.connect(g);g.connect(audioCtx.destination);o.start();return[g];}catch(e){return[];}
+}
+function mTrain(){
+  const n=[];let ph=0;function pulse(){if(!soundOn||!audioCtx)return;try{
+    const o=audioCtx.createOscillator();const g=audioCtx.createGain();o.type='sawtooth';o.frequency.value=60+ph*8;
+    g.gain.setValueAtTime(0,audioCtx.currentTime);g.gain.linearRampToValueAtTime(.04,audioCtx.currentTime+.05);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.3);
+    o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.3);ph=(ph+1)%4;
+  }catch(e){}}
+  pulse();const iv=setInterval(pulse,750);return[{disconnect:()=>clearInterval(iv)}];
+}
+function mSea(){
+  try{
+    const b=audioCtx.sampleRate*4,buf=audioCtx.createBuffer(1,b,audioCtx.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<b;i++){const p=i/b;d[i]=(Math.random()*2-1)*(.3+.7*Math.sin(p*Math.PI*2));}
+    const s=audioCtx.createBufferSource();s.buffer=buf;s.loop=true;
+    const f=audioCtx.createBiquadFilter();f.type='lowpass';f.frequency.value=600;
+    const g=audioCtx.createGain();g.gain.value=0.045;
+    s.connect(f);f.connect(g);g.connect(audioCtx.destination);s.start();return[g];
+  }catch(e){return[];}
+}
+
+// Final
+function triggerFinal(){
+  stopSnd();
+  [prg,ct,sndBtn,np,nn].forEach(el=>el.classList.remove('v'));
+  finalDiv.style.display='flex';
+  setTimeout(()=>document.getElementById('fm').classList.add('in'),300);
+}
+document.getElementById('fr').addEventListener('click',()=>{
+  finalDiv.style.display='none';document.getElementById('fm').classList.remove('in');
+  [prg,ct,sndBtn,np,nn].forEach(el=>el.classList.add('v'));
+  goTo(0,true);
+});
+
+// Canvas
+let animTok=null;
+function stopCanvas(){if(animTok)animTok.alive=false;animTok=null;}
+function startCanvas(n){
+  const sc=document.getElementById(`s${n}`);if(!sc)return;
+  const cv=sc.querySelector('.sc');if(!cv)return;
+  cv.width=window.innerWidth;cv.height=window.innerHeight;
+  const ctx=cv.getContext('2d');const tok={alive:true};animTok=tok;
+  const W=()=>cv.width,H=()=>cv.height;
+  const fns=[aC0,aC1,aC2,aC3,aC4,aC5,aC6,aC7,aC8,aC9,aC10,aC11,aC12,aC13,aC14,aC15,aC16,aC17];
+  if(fns[n])fns[n](ctx,W,H,tok);
+}
+
+// ── CANVAS ANIMATIONS ──
+
+// 01 O Estrangeiro — heat shimmer + sun + mirages
+function aC0(ctx,W,H,tok){
+  let t=0;const mirages=[];
+  for(let i=0;i<3;i++)mirages.push({x:.15+i*.3,y:.3+Math.random()*.3,op:0,phase:Math.random()*Math.PI*2});
+  function f(){if(!tok.alive)return;t++;
+    ctx.fillStyle='rgba(255,140,0,.04)';ctx.fillRect(0,0,W(),H());
+    // Heat shimmer waves
+    for(let i=0;i<6;i++){
+      const y=H()*((.1+i*.15)+.02*Math.sin(t*.02+i));
+      ctx.beginPath();
+      for(let x=0;x<=W();x+=6){const wy=y+Math.sin(x*.015+t*.04+i*.8)*3;x===0?ctx.moveTo(x,wy):ctx.lineTo(x,wy);}
+      ctx.strokeStyle=`rgba(255,200,60,${.04-.005*i})`;ctx.lineWidth=.8;ctx.stroke();
+    }
+    // Sun pulse
+    const pulse=.85+.15*Math.sin(t*.03);
+    const grd=ctx.createRadialGradient(W()*.7,H()*.22,0,W()*.7,H()*.22,W()*.3*pulse);
+    grd.addColorStop(0,'rgba(255,230,100,.25)');grd.addColorStop(.5,'rgba(255,160,0,.08)');grd.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=grd;ctx.fillRect(0,0,W(),H());
+    // Mirages
+    mirages.forEach(m=>{
+      m.phase+=.008;m.op=.2+.2*Math.sin(m.phase);
+      ctx.globalAlpha=m.op*.5;
+      ctx.strokeStyle='rgba(80,30,0,.4)';ctx.lineWidth=1;
+      const bx=m.x*W(),by=m.y*H(),sz=18+8*Math.sin(m.phase);
+      ctx.beginPath();ctx.arc(bx,by-sz*.4,sz*.1,0,Math.PI*2);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(bx,by-sz*.25);ctx.lineTo(bx,by+sz*.1);
+      ctx.moveTo(bx,by+sz*.1);ctx.lineTo(bx-sz*.12,by+sz*.38);
+      ctx.moveTo(bx,by+sz*.1);ctx.lineTo(bx+sz*.12,by+sz*.38);
+      ctx.stroke();ctx.globalAlpha=1;
+    });
+    requestAnimationFrame(f);
+  }f();
+}
+
+// 02 A Hora da Estrela — typewriter + stars
+function aC1(ctx,W,H,tok){
+  const stars=[];for(let i=0;i<100;i++)stars.push({x:Math.random()*W(),y:Math.random()*H(),r:.4+Math.random()*1.5,ph:Math.random()*Math.PI*2,sp:.01+Math.random()*.03,op:.05+Math.random()*.4});
+  const text='Era ela uma estrela de quinta grandeza...';
+  let ci=0,tt=0;let t=0;
+  function f(){if(!tok.alive)return;t++;tt++;
+    ctx.fillStyle='rgba(6,0,16,.18)';ctx.fillRect(0,0,W(),H());
+    stars.forEach(s=>{s.ph+=s.sp;const fl=.5+.5*Math.sin(s.ph);ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(200,160,220,${s.op*fl})`;ctx.fill();});
+    // Central star glow
+    const cg=ctx.createRadialGradient(W()*.5,H()*.5,0,W()*.5,H()*.5,40+10*Math.sin(t*.04));
+    cg.addColorStop(0,'rgba(200,160,220,.15)');cg.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=cg;ctx.fillRect(0,0,W(),H());
+    ctx.beginPath();ctx.arc(W()*.5,H()*.5,2+Math.sin(t*.04),0,Math.PI*2);ctx.fillStyle='rgba(220,180,240,.7)';ctx.fill();
+    // Typewriter
+    if(tt>5&&ci<text.length){ci++;tt=0;}
+    if(ci>=text.length&&tt>120)ci=0;
+    const sz=Math.max(10,W()*.028);ctx.font=`${sz}px 'Courier New',monospace`;
+    ctx.fillStyle='rgba(200,160,220,.35)';ctx.fillText(text.slice(0,ci),W()*.07,H()*.18);
+    if(Math.floor(t/18)%2===0){const tw=ctx.measureText(text.slice(0,ci)).width;ctx.fillStyle='rgba(200,160,220,.5)';ctx.fillRect(W()*.07+tw+1,H()*.18-sz+2,5,sz);}
+    requestAnimationFrame(f);
+  }f();
+}
+
+// 03 Ensaio Cegueira — torch effect
+function aC2(ctx,W,H,tok){
+  let mx=W()*.5,my=H()*.5,t=0;
+  function f(){if(!tok.alive)return;t++;
+    ctx.clearRect(0,0,W(),H());
+    const grd=ctx.createRadialGradient(mx,my,0,mx,my,80+10*Math.sin(t*.03));
+    grd.addColorStop(0,'rgba(180,170,155,1)');grd.addColorStop(.6,'rgba(200,190,180,.7)');grd.addColorStop(1,'rgba(240,235,226,0)');
+    ctx.fillStyle=grd;ctx.fillRect(0,0,W(),H());
+    requestAnimationFrame(f);
+  }f();
+  const el=document.getElementById('c2');
+  el.addEventListener('touchmove',e=>{mx=e.touches[0].clientX;my=e.touches[0].clientY;},{passive:true});
+  el.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+  el.style.pointerEvents='all';
+}
+
+// 04 Cartas Kafka — lines appearing/crossing
+function aC3(ctx,W,H,tok){
+  const lines=[];let t=0,st=0;
+  function spwn(){lines.push({y:H()*.2+Math.random()*H()*.55,p:0,sp:W()*.005+Math.random()*W()*.003,x:false,xp:0,a:.2+Math.random()*.2,wb:Array.from({length:20},()=>(Math.random()-.5)*2.5)});}
+  for(let i=0;i<7;i++)spwn();
+  function f(){if(!tok.alive)return;t++;st++;
+    ctx.fillStyle='rgba(14,11,8,.18)';ctx.fillRect(0,0,W(),H());
+    if(st>200&&lines.length<12){spwn();st=0;}
+    lines.forEach(l=>{
+      if(l.p<W()*.82)l.p+=l.sp;
+      else if(!l.x&&Math.random()<.004)l.x=true;
+      if(l.x)l.xp=Math.min(l.xp+W()*.007,W()*.82);
+      // Base line
+      const sx=W()*.19;ctx.beginPath();ctx.moveTo(sx,l.y);
+      const steps=Math.floor(l.p/W()*20);
+      for(let i=1;i<=20;i++){const x=sx+i*(W()*.63/20);if(i<=steps)ctx.lineTo(x,l.y+(l.wb[i-1]||0));else break;}
+      ctx.strokeStyle=`rgba(200,180,138,${l.a})`;ctx.lineWidth=.8;ctx.stroke();
+      if(l.x&&l.xp>0){ctx.beginPath();ctx.moveTo(sx,l.y);ctx.lineTo(sx+l.xp,l.y);ctx.strokeStyle='rgba(180,70,30,.35)';ctx.lineWidth=1.8;ctx.stroke();}
+    });
+    if(lines.length>12)lines.splice(0,1);
+    requestAnimationFrame(f);
+  }f();
+}
+
+// 05 Os Demônios — fire + embers
+function aC4(ctx,W,H,tok){
+  const embers=[];let t=0;
+  function spawn(){embers.push({x:W()*.1+Math.random()*W()*.8,y:H()*.6+Math.random()*H()*.35,vx:(Math.random()-.5)*1.5,vy:-(1+Math.random()*3),life:1,r:1+Math.random()*3,col:Math.random()<.5?'255,120,20':'255,60,10'});}
+  for(let i=0;i<40;i++)spawn();
+  function f(){if(!tok.alive)return;t++;
+    ctx.fillStyle='rgba(10,0,0,.2)';ctx.fillRect(0,0,W(),H());
+    // Flame column
+    for(let i=0;i<4;i++){
+      const fx=W()*.3+i*W()*.13,fy=H()*.6;
+      const fl=Math.sin(t*.08+i*1.2)*12;
+      const fg=ctx.createRadialGradient(fx,fy,0,fx,fy-60-fl,50);
+      fg.addColorStop(0,'rgba(255,160,20,.22)');fg.addColorStop(.5,'rgba(200,60,10,.1)');fg.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.fillStyle=fg;ctx.fillRect(0,0,W(),H());
+    }
+    if(t%3===0&&embers.length<80)spawn();
+    for(let i=embers.length-1;i>=0;i--){
+      const e=embers[i];e.x+=e.vx;e.y+=e.vy;e.vy-=.04;e.vx+=Math.sin(t*.1+i)*.08;e.life-=.015;
+      if(e.life<=0||e.y<0){embers.splice(i,1);continue;}
+      ctx.beginPath();ctx.arc(e.x,e.y,e.r*e.life,0,Math.PI*2);
+      ctx.fillStyle=`rgba(${e.col},${e.life*.8})`;ctx.fill();
+    }
+    requestAnimationFrame(f);
+  }f();
+}
+
+// 06 O Adolescente — morphing polygon
+function aC5(ctx,W,H,tok){
+  let t=0;const pts=8;
+  function f(){if(!tok.alive)return;t++;
+    ctx.fillStyle='rgba(8,14,28,.15)';ctx.fillRect(0,0,W(),H());
+    const cx=W()*.5,cy=H()*.45,r=W()*.2+20*Math.sin(t*.02);
+    ctx.beginPath();
+    for(let i=0;i<=pts;i++){const a=i/pts*Math.PI*2+t*.005;const pr=r+30*Math.sin(i*1.7+t*.03);const x=cx+Math.cos(a)*pr,y=cy+Math.sin(a)*pr;i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+    ctx.strokeStyle='rgba(74,127,165,.25)';ctx.lineWidth=1.5;ctx.stroke();
+    ctx.fillStyle='rgba(74,127,165,.03)';ctx.fill();
+    // Inner polygon
+    const r2=r*.55;ctx.beginPath();
+    for(let i=0;i<=pts;i++){const a=i/pts*Math.PI*2-t*.008;const x=cx+Math.cos(a)*r2,y=cy+Math.sin(a)*r2;i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+    ctx.strokeStyle='rgba(74,127,165,.12)';ctx.lineWidth=1;ctx.stroke();
+    requestAnimationFrame(f);
+  }f();
+}
+
+// 07 Confissões — dust motes
+function aC6(ctx,W,H,tok){
+  const motes=[];for(let i=0;i<70;i++)motes.push({x:W()*.28+Math.random()*W()*.44,y:Math.random()*H(),r:.8+Math.random()*2,vy:-.15-Math.random()*.35,vx:(Math.random()-.5)*.08,ph:Math.random()*Math.PI*2,op:.1+Math.random()*.35});
+  let t=0;
+  function f(){if(!tok.alive)return;t++;
+    ctx.fillStyle='rgba(16,8,0,.12)';ctx.fillRect(0,0,W(),H());
+    motes.forEach(m=>{m.y+=m.vy;m.x+=m.vx;m.ph+=.018;m.x+=Math.sin(m.ph)*.35;if(m.y<-5){m.y=H()+5;m.x=W()*.28+Math.random()*W()*.44;}
+      const inS=Math.abs(m.x-W()*.5)<W()*.12;const al=inS?m.op:m.op*.15;
+      ctx.beginPath();ctx.arc(m.x,m.y,m.r,0,Math.PI*2);ctx.fillStyle=`rgba(240,200,100,${al})`;ctx.fill();});
+    const pulse=.7+.3*Math.sin(t*.025);
+    const g=ctx.createRadialGradient(W()*.5,H()*.5,0,W()*.5,H()*.5,W()*.28);
+    g.addColorStop(0,`rgba(212,140,30,${.04*pulse})`);g.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W(),H());
+    requestAnimationFrame(f);
+  }f();
+}
+
+// 08 O Jogador — roulette
+function aC7(ctx,W,H,tok){
+  let t=0,ballA=0,spin=.04;
+  const nums=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+  function f(){if(!tok.alive)return;t++;
+    ctx.fillStyle='rgba(3,14,8,.2)';ctx.fillRect(0,0,W(),H());
+    const cx=W()*.5,cy=H()*.32,r=Math.min(W(),H())*.2;
+    // Outer ring
+    ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.strokeStyle='rgba(200,168,51,.3)';ctx.lineWidth=2;ctx.stroke();
+    // Segments
+    nums.forEach((n,i)=>{const a1=i/nums.length*Math.PI*2+t*.008,a2=(i+1)/nums.length*Math.PI*2+t*.008;
+      ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,a1,a2);ctx.closePath();
+      ctx.fillStyle=n===0?`rgba(0,120,60,.15)`:i%2===0?`rgba(20,8,8,.4)`:`rgba(40,36,30,.4)`;ctx.fill();
+      ctx.strokeStyle='rgba(200,168,51,.1)';ctx.lineWidth=.5;ctx.stroke();});
+    // Ball
+    ballA+=spin;spin*=.9995;if(spin<.005)spin=.005;
+    const br=r*.82;ctx.beginPath();ctx.arc(cx+Math.cos(ballA)*br,cy+Math.sin(ballA)*br,5,0,Math.PI*2);
+    ctx.fillStyle='rgba(240,230,210,.9)';ctx.fill();
+    // Center
+    ctx.beginPath();ctx.arc(cx,cy,r*.08,0,Math.PI*2);ctx.fillStyle='rgba(8,24,14,.9)';ctx.fill();ctx.strokeStyle='rgba(200,168,51,.5)';ctx.lineWidth=1;ctx.stroke();
+    requestAnimationFrame(f);
+  }f();
+}
+
+// 09 Mrs Dalloway — interference waves
+function aC8(ctx,W,H,tok){
+  let t=0;const sources=[{x:.3,y:.35},{x:.7,y:.6},{x:.5,y:.45}];
+  function f(){if(!tok.alive)return;t++;
+    ctx.fillStyle='rgba(200,235,220,.04)';ctx.fillRect(0,0,W(),H());
+    sources.forEach(s=>{for(let r=10;r<Math.max(W(),H())*.7;r+=22+t*.001){
+      const a=(1-r/Math.max(W(),H())*.7)*.06;
+      ctx.beginPath();ctx.arc(s.x*W(),s.y*H(),r+10*Math.sin(t*.02-r*.05),0,Math.PI*2);
+      ctx.strokeStyle=`rgba(61,90,82,${a})`;ctx.lineWidth=.8;ctx.stroke();}});
+    requestAnimationFrame(f);
+  }f();
+}
+
+// 10 Passeio ao Farol — lighthouse beam + sea
+function aC9(ctx,W,H,tok){
+  let t=0,beamA=0;
+  const hz=H()*.5;
+  function f(){if(!tok.alive)return;t++;
+    ctx.fillStyle='rgba(3,12,24,.2)';ctx.fillRect(0,0,W(),H());
+    // Sea waves
+    [[20,.014,1.5,.3,'#0A3D5C'],[14,.02,2,.2,'#071828'],[8,.028,2.5,.15,'#051520']].forEach(([amp,freq,spd,op,col])=>{
+      ctx.beginPath();
+      for(let x=0;x<=W();x+=5){const y=hz+Math.sin(x*freq+t*spd*.02)*amp;x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+      ctx.lineTo(W(),H());ctx.lineTo(0,H());ctx.closePath();
+      ctx.fillStyle=col+Math.floor(op*255).toString(16).padStart(2,'0');ctx.fill();});
+    // Lighthouse
+    beamA+=.012;const lx=W()*.5,ly=hz*.3;
+    ctx.save();ctx.translate(lx,ly);ctx.rotate(beamA);
+    const bg=ctx.createConicalGradient?null:null;
+    // Draw beam as triangle
+    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(-.15)*W()*.6,Math.sin(-.15)*W()*.6);ctx.lineTo(Math.cos(.15)*W()*.6,Math.sin(.15)*W()*.6);ctx.closePath();
+    ctx.fillStyle='rgba(200,216,228,.05)';ctx.fill();ctx.restore();
+    // Lighthouse dot
+    ctx.beginPath();ctx.arc(lx,ly,3+2*Math.sin(t*.1),0,Math.PI*2);ctx.fillStyle='rgba(200,216,228,.8)';ctx.fill();
+    const lg=ctx.createRadialGradient(lx,ly,0,lx,ly,30);lg.addColorStop(0,'rgba(200,216,228,.15)');lg.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=lg;ctx.fillRect(0,0,W(),H());
+    requestAnimationFrame(f);
+  }f();
+}
+
+// 11 O Sol é para Todos — scales + venetian shadows
+function aC10(ctx,W,H,tok){
+  let t=0,sAngle=.1;
+  function f(){if(!tok.alive)return;t++;
+    ctx.fillStyle='rgba(20,12,2,.15)';ctx.fillRect(0,0,W(),H());
+    // Shadow silhouettes passing
+    if(Math.floor(t/90)%2===0){const sp=(t%90)/90;const sx=-W()*.1+sp*W()*1.2;
+      ctx.fillStyle='rgba(20,12,2,.35)';ctx.fillRect(sx-15,H()*.2,30,H()*.6);}
+    // Scales of justice
+    sAngle=Math.sin(t*.02)*.15;
+    const cx=W()*.5,cy=H()*.38,aw=W()*.3;
+    ctx.strokeStyle='rgba(212,168,104,.35)';ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(cx-aw*.5,cy);ctx.lineTo(cx+aw*.5,cy);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(cx,cy-W()*.1);ctx.lineTo(cx,cy);ctx.stroke();
+    // Left pan
+    const lx=cx-aw*.5+Math.cos(sAngle)*20,ly=cy+Math.sin(sAngle)*20;
+    ctx.beginPath();ctx.moveTo(cx-aw*.5,cy);ctx.lineTo(lx,ly+W()*.06);ctx.stroke();
+    ctx.beginPath();ctx.arc(lx,ly+W()*.06,W()*.04,0,Math.PI*2);ctx.strokeStyle='rgba(212,168,104,.2)';ctx.stroke();
+    // Right pan
+    const rx=cx+aw*.5-Math.cos(sAngle)*20,ry=cy-Math.sin(sAngle)*20;
+    ctx.strokeStyle='rgba(212,168,104,.35)';ctx.beginPath();ctx.moveTo(cx+aw*.5,cy);ctx.lineTo(rx,ry+W()*.06);ctx.stroke();
+    ctx.beginPath();ctx.arc(rx,ry+W()*.06,W()*.04,0,Math.PI*2);ctx.strokeStyle='rgba(212,168,104,.2)';ctx.stroke();
+    requestAnimationFrame(f);
+  }f();
+}
+
+// 12 Cem Anos de Solidão — spiral + butterflies
+function aC11(ctx,W,H,tok){
+  let t=0;const butterflies=[];
+  function spawnBf(){butterflies.push({x:Math.random()*W(),y:Math.random()*H(),vx:(Math.random()-.5)*1.5,vy:-(Math.random())*1.5,ph:Math.random()*Math.PI*2,life:1,sz:6+Math.random()*8});}
+  for(let i=0;i<15;i++)spawnBf();
+  function f(){if(!tok.alive)return;t++;
+    ctx.fillStyle='rgba(6,2,0,.2)';ctx.fillRect(0,0,W(),H());
+    // Spiral
+    const cx=W()*.5,cy=H()*.45;ctx.beginPath();
+    for(let a=0;a<Math.PI*12;a+=.05){const r=a*4;ctx.lineTo(cx+Math.cos(a+t*.004)*r,cy+Math.sin(a+t*.004)*r);}
+    ctx.strokeStyle='rgba(196,122,42,.1)';ctx.lineWidth=1;ctx.stroke();
+    // Butterflies
+    if(t%20===0&&butterflies.length<25)spawnBf();
+    for(let i=butterflies.length-1;i>=0;i--){
+      const b=butterflies[i];b.x+=b.vx+Math.sin(b.ph)*.5;b.y+=b.vy;b.ph+=.06;b.life-=.006;
+      if(b.life<=0||b.y<-20){butterflies.splice(i,1);continue;}
+      // Draw butterfly shape
+      ctx.save();ctx.translate(b.x,b.y);ctx.globalAlpha=b.life*.7;
+      const ws=b.sz*(1+.3*Math.sin(b.ph*3));
+      ctx.beginPath();ctx.ellipse(-ws*.5,0,ws,ws*.5,-.3,0,Math.PI*2);ctx.fillStyle='rgba(220,180,60,.5)';ctx.fill();
+      ctx.beginPath();ctx.ellipse(ws*.5,0,ws,ws*.5,.3,0,Math.PI*2);ctx.fill();
+      ctx.globalAlpha=1;ctx.restore();
+    }
+    requestAnimationFrame(f);
+  }f();
+}
+
+// 13 Dom Casmurro — eye tracking
+function aC12(ctx,W,H,tok){
+  let mx=W()*.5,my=H()*.5,t=0,blinkP=0,blinking=false;
+  const el=document.getElementById('c12');
+  el.addEventListener('touchmove',e=>{mx=e.touches[0].clientX;my=e.touches[0].clientY;},{passive:true});
+  el.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+  el.style.pointerEvents='all';
+  let bTimer=setInterval(()=>{if(tok.alive)blinking=true;},4500+Math.random()*3e3);
+  tok.cleanup=()=>clearInterval(bTimer);
+  function f(){if(!tok.alive){if(tok.cleanup)tok.cleanup();return;}t++;
+    ctx.fillStyle='rgba(8,6,4,.18)';ctx.fillRect(0,0,W(),H());
+    const cx=W()*.5,cy=H()*.42,ew=W()*.22,eh=W()*.09;
+    let sy=1;
+    if(blinking){blinkP+=.12;sy=Math.abs(Math.cos(blinkP));if(blinkP>Math.PI){blinking=false;blinkP=0;clearInterval(bTimer);bTimer=setInterval(()=>{if(tok.alive)blinking=true;},4500+Math.random()*3e3);}}
+    ctx.save();ctx.translate(cx,cy);ctx.scale(1,sy);
+    ctx.beginPath();ctx.ellipse(0,0,ew,eh,0,0,Math.PI*2);ctx.strokeStyle='rgba(200,168,112,.5)';ctx.lineWidth=1.8;ctx.stroke();
+    const dx=Math.max(-ew*.4,Math.min(ew*.4,(mx-cx)*.2)),dy=Math.max(-eh*.5,Math.min(eh*.5,(my-cy)*.12));
+    ctx.beginPath();ctx.ellipse(dx,dy,eh*.7,eh*.7,0,0,Math.PI*2);ctx.fillStyle='rgba(42,28,14,.95)';ctx.fill();ctx.strokeStyle='rgba(200,168,112,.4)';ctx.lineWidth=1;ctx.stroke();
+    ctx.beginPath();ctx.arc(dx,dy,eh*.28,0,Math.PI*2);ctx.fillStyle='rgba(8,5,2,1)';ctx.fill();
+    ctx.restore();
+    requestAnimationFrame(f);
+  }f();
+}
+
+// 14 Água Viva — watercolor
+function aC13(ctx,W,H,tok){
+  const circles=[];const pal=['#1A4A5C','#4A9AB5','#80C8E0','#1A6A8C','#0D3A50'];
+  function spwn(){circles.push({x:.1*W()+Math.random()*.8*W(),y:.1*H()+Math.random()*.8*H(),r:0,maxR:40+Math.random()*130,sp:.5+Math.random()*.8,col:pal[Math.floor(Math.random()*pal.length)],op:.07+Math.random()*.12});}
+  for(let i=0;i<4;i++)spwn();
+  let fr=0;
+  function f(){if(!tok.alive)return;fr++;
+    ctx.fillStyle='rgba(4,8,16,.08)';ctx.fillRect(0,0,W(),H());
+    if(fr%75===0&&circles.length<7)spwn();
+    for(let i=circles.length-1;i>=0;i--){const c=circles[i];c.r+=c.sp;const a=c.op*(1-c.r/c.maxR);
+      if(a<=.002){circles.splice(i,1);spwn();continue;}
+      const g=ctx.createRadialGradient(c.x,c.y,0,c.x,c.y,c.r);
+      g.addColorStop(0,c.col+'00');g.addColorStop(.4,c.col+Math.floor(a*255).toString(16).padStart(2,'0'));g.addColorStop(1,c.col+'00');
+      ctx.beginPath();ctx.arc(c.x,c.y,c.r,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();}
+    requestAnimationFrame(f);
+  }f();
+}
+
+// 15 Olhai os Lírios — lily + falling leaves
+function aC14(ctx,W,H,tok){
+  let t=0;const leaves=[];
+  function spwnL(){leaves.push({x:Math.random()*W(),y:-20,vx:(Math.random()-.5)*1.5,vy:.4+Math.random()*.8,ph:Math.random()*Math.PI*2,sz:5+Math.random()*9,a:Math.random()*.3+.05});}
+  for(let i=0;i<8;i++)spwnL();
+  function drawLily(cx,cy,sc,op){
+    ctx.save();ctx.translate(cx,cy);ctx.scale(sc,sc);ctx.globalAlpha=op;
+    ctx.strokeStyle='rgba(74,106,58,.7)';ctx.lineWidth=1.2;
+    ctx.beginPath();ctx.moveTo(0,80);ctx.lineTo(0,-20);ctx.strokeStyle='rgba(74,106,58,.5)';ctx.stroke();
+    const petals=[[-12,-80,-18,-140,0,-120],[12,-80,18,-140,0,-120],[-35,-45,-55,-25,-28,-15],[35,-45,55,-25,28,-15],[-35,-65,-65,-45,-48,-25],[35,-65,65,-45,48,-25]];
+    ctx.strokeStyle='rgba(200,168,80,.6)';ctx.fillStyle='rgba(200,168,80,.12)';ctx.lineWidth=1;
+    petals.forEach(([x1,y1,x2,y2,ex,ey])=>{ctx.beginPath();ctx.moveTo(0,-20);ctx.bezierCurveTo(x1,y1,x2,y2,ex,ey);ctx.stroke();});
+    ctx.restore();
+  }
+  function f(){if(!tok.alive)return;t++;
+    ctx.fillStyle='rgba(10,18,8,.14)';ctx.fillRect(0,0,W(),H());
+    const phase=(t%(24*60))/(24*60);let op=phase<.25?phase/.25:phase<.6?1:1-(phase-.6)/.4;
+    drawLily(W()*.5,H()*.5+50,1.2,op*.7);
+    if(t%35===0&&leaves.length<18)spwnL();
+    for(let i=leaves.length-1;i>=0;i--){const l=leaves[i];l.x+=l.vx+Math.sin(l.ph)*.5;l.y+=l.vy;l.ph+=.03;if(l.y>H()+20){leaves.splice(i,1);continue;}
+      ctx.save();ctx.translate(l.x,l.y);ctx.rotate(l.ph);ctx.beginPath();ctx.ellipse(0,0,l.sz*.5,l.sz,0,0,Math.PI*2);ctx.fillStyle=`rgba(74,106,58,${l.a})`;ctx.fill();ctx.restore();}
+    requestAnimationFrame(f);
+  }f();
+}
+
+// 16 Memórias do Subsolo — perspective lines + pulse
+function aC15(ctx,W,H,tok){
+  let t=0;const VX=W()*.5,VY=H()*.78;
+  function f(){if(!tok.alive)return;t++;
+    ctx.fillStyle='rgba(4,4,16,.18)';ctx.fillRect(0,0,W(),H());
+    const pts=[[0,0],[W()*.12,0],[W()*.25,0],[W()*.38,0],[W()*.5,0],[W()*.62,0],[W()*.75,0],[W()*.88,0],[W(),0],[W(),H()*.3],[W(),H()*.55],[0,H()*.55],[0,H()*.3]];
+    pts.forEach(([x,y],i)=>{const a=.03+.04*((.5+.5*Math.sin(t*.014+i*.7)));ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(VX,VY);ctx.strokeStyle=`rgba(106,90,122,${a})`;ctx.lineWidth=1.2;ctx.stroke();});
+    ctx.beginPath();ctx.arc(VX,VY,2+1.5*Math.sin(t*.05),0,Math.PI*2);ctx.fillStyle=`rgba(160,154,176,${.3+.2*Math.sin(t*.04)})`;ctx.fill();
+    requestAnimationFrame(f);
+  }f();
+}
+
+// 17 Anna Karenina — snow + rails
+function aC16(ctx,W,H,tok){
+  const snow=[];for(let i=0;i<130;i++)snow.push({x:Math.random()*W(),y:Math.random()*H(),r:.5+Math.random()*2,vy:.3+Math.random()*1.2,vx:(Math.random()-.5)*.4,op:.08+Math.random()*.35,ph:Math.random()*Math.PI*2});
+  const VX=W()*.5,VY=H()*.42;let t=0;
+  function f(){if(!tok.alive)return;t++;
+    ctx.fillStyle='rgba(6,0,12,.2)';ctx.fillRect(0,0,W(),H());
+    [[-.44,.44],[-.18,.18]].forEach(([lo,ro])=>{
+      ctx.beginPath();ctx.moveTo(VX+lo*W(),H());ctx.lineTo(VX,VY);ctx.strokeStyle='rgba(200,160,176,.3)';ctx.lineWidth=1.5;ctx.stroke();
+      ctx.beginPath();ctx.moveTo(VX+ro*W(),H());ctx.lineTo(VX,VY);ctx.stroke();});
+    for(let i=1;i<=8;i++){const p=i/8;const y=VY+(H()-VY)*p;const hw=(W()*.44)*p;ctx.beginPath();ctx.moveTo(VX-hw,y);ctx.lineTo(VX+hw,y);ctx.strokeStyle=`rgba(106,32,64,${p*.2})`;ctx.lineWidth=1+p;ctx.stroke();}
+    snow.forEach(s=>{s.y+=s.vy;s.x+=s.vx+Math.sin(s.ph)*.4;s.ph+=.015;if(s.y>H())s.y=-5;if(s.x<0)s.x=W();if(s.x>W())s.x=0;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(220,210,230,${s.op})`;ctx.fill();});
+    requestAnimationFrame(f);
+  }f();
+}
+
+// 18 O Velho e o Mar — sea + fish dorsal
+function aC17(ctx,W,H,tok){
+  const hz=H()*.5;let t=0,fishT=0,fishOp=0,fishVis=false;
+  const refl=Array.from({length:7},()=>({x:Math.random()*W(),y:hz+Math.random()*(H()-hz)*.65,w:20+Math.random()*55,h:4+Math.random()*10,ph:Math.random()*Math.PI*2}));
+  function f(){if(!tok.alive)return;t++;fishT++;
+    ctx.fillStyle='rgba(2,8,18,.18)';ctx.fillRect(0,0,W(),H());
+    [[22,.014,1.5,.32,'#0A3D5C'],[16,.02,2,.22,'#071828'],[12,.028,2.5,.18,'#1A7A8C'],[8,.036,3,.12,'#0A3D5C'],[5,.046,4,.08,'#051520']].forEach(([amp,freq,spd,op,col])=>{
+      ctx.beginPath();for(let x=0;x<=W();x+=5){const y=hz+Math.sin(x*freq+t*spd*.02)*amp;x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+      ctx.lineTo(W(),H());ctx.lineTo(0,H());ctx.closePath();ctx.fillStyle=col+Math.floor(op*255).toString(16).padStart(2,'0');ctx.fill();});
+    refl.forEach(r=>{const a=.03+.025*Math.sin(t*.02+r.ph);ctx.beginPath();ctx.ellipse(r.x,r.y,r.w,r.h,0,0,Math.PI*2);ctx.fillStyle=`rgba(200,160,80,${a})`;ctx.fill();});
+    // Fishing line
+    ctx.beginPath();ctx.moveTo(W()*.15,H()*.42);ctx.lineTo(W()*.85+Math.sin(t*.03)*8,hz);ctx.strokeStyle='rgba(200,180,128,.2)';ctx.lineWidth=1;ctx.stroke();
+    // Fish dorsal
+    if(!fishVis&&fishT>480){fishVis=true;fishT=0;}
+    if(fishVis){fishOp=Math.min(fishOp+.018,.9);const fx=W()*.5,fy=hz+4;ctx.beginPath();ctx.moveTo(fx,fy);ctx.lineTo(fx+10,fy+8);ctx.lineTo(fx-5,fy+8);ctx.closePath();ctx.fillStyle=`rgba(200,160,80,${fishOp})`;ctx.fill();if(fishOp>=.9)setTimeout(()=>{fishVis=false;fishOp=0;fishT=0;},1800);}
+    requestAnimationFrame(f);
+  }f();
+}
+
+// Entry canvas
+function initEntryCanvas(){
+  const cv=document.getElementById('ec');cv.width=window.innerWidth;cv.height=window.innerHeight;
+  const ctx=cv.getContext('2d');const W=()=>cv.width,H=()=>cv.height;
+  const pts=[];for(let i=0;i<30;i++)pts.push({x:Math.random()*W(),y:H()+Math.random()*H()*.4,vy:-.2-Math.random()*.45,vx:(Math.random()-.5)*.25,r:.8+Math.random()*2,op:.04+Math.random()*.12,ph:Math.random()*Math.PI*2});
+  function ef(){ctx.clearRect(0,0,W(),H());pts.forEach(p=>{p.y+=p.vy;p.x+=p.vx;p.ph+=.014;p.x+=Math.sin(p.ph)*.35;if(p.y<-10){p.y=H()+5;p.x=Math.random()*W();}ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,255,255,${p.op})`;ctx.fill();});requestAnimationFrame(ef);}ef();
+}
+
+window.addEventListener('resize',()=>{
+  document.getElementById('ec').width=window.innerWidth;document.getElementById('ec').height=window.innerHeight;
+  const sc=document.getElementById(`s${cur}`);if(sc){const cv=sc.querySelector('.sc');if(cv){cv.width=window.innerWidth;cv.height=window.innerHeight;}}
+});
+</script>
 </body>
 </html>
